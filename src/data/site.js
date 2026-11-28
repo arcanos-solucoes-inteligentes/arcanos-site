@@ -118,6 +118,8 @@ export const packageJourney = [
 export const cuidadosEncomenda = {
   titulo: "Os cuidados que fazem a encomenda chegar à pessoa certa.",
   intro: "Situações do dia a dia da portaria que um cadastro simples de pacote não resolve.",
+  // Decisão comercial (28/11): ficam em "Consulte", fora da tabela de planos.
+  nota: "Disponibilidade conforme a proposta. Consulte para o seu condomínio.",
   itens: [
     { titulo: "Retirada urgente", texto: "Remédio, perecível e correspondência judicial vão para o topo da portaria, com a instrução de cada tipo e o tempo de espera." },
     { titulo: "Destinatário vinculado", texto: "Pacote no nome da empresa do morador ou de um parente cai na unidade certa, sem o porteiro precisar adivinhar." },
@@ -192,7 +194,10 @@ export const featureGroups = [
     summary: "Já existem no app, mas ainda não fazem parte da tabela de planos. Consulte a disponibilidade para o seu condomínio.",
     features: [
       { name: "Modo Expresso", text: "Leitura da etiqueta pela câmera para registrar várias encomendas em sequência.", tag: "Consulte" },
-      { name: "Encomendas especiais", text: "Fluxo próprio para correspondência judicial e medicamentos.", tag: "Consulte" },
+      { name: "Retirada urgente", text: "Remédio, perecível e correspondência judicial no topo da portaria, com a instrução de cada tipo.", tag: "Consulte" },
+      { name: "Destinatário vinculado", text: "Pacote no nome da empresa ou de um parente do morador cai na unidade certa.", tag: "Consulte" },
+      { name: "Morador viajando", text: "Com a ausência avisada no app, a portaria guarda as encomendas até a volta.", tag: "Consulte" },
+      { name: "Aviso à unidade inteira", text: "O aviso de encomenda vai também para os outros moradores do apartamento.", tag: "Consulte" },
       { name: "Mapa da garagem", text: "Planta da garagem com a situação de cada vaga. Sem planta? O sistema desenha uma.", tag: "Consulte", note: "Requer o módulo Gestão de vagas." },
       { name: "Sorteio de vagas", text: "Sorteio auditável, com impressão do resultado para a ata.", tag: "Consulte", note: "Requer o módulo Gestão de vagas." },
       { name: "Chaves", text: "Empréstimo e devolução de chaves registrados pela portaria.", tag: "Consulte" },
