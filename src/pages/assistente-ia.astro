@@ -26,7 +26,7 @@ import { assistente } from "../data/site.js";
   <section class="sec">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2">O que cada perfil pede ao Marquinhos</h2>
+        <h2 class="h2">O que cada perfil pede ao Marquinhos*</h2>
         <p class="lead muted">Cada ação usa a mesma tela e as mesmas regras do app. O Marquinhos só monta o pedido e espera a confirmação.</p>
       </div>
       <div class="modrow">
@@ -37,6 +37,7 @@ import { assistente } from "../data/site.js";
           </div>
         ))}
       </div>
+      <p class="muted mt-2">{assistente.notaAcoes}</p>
     </div>
   </section>
 

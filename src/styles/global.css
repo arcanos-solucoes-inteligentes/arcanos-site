@@ -287,6 +287,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .ia__pillars h3 { font-size: 1.35rem; margin-bottom: .35rem; }
 .ia__pillars p { color: var(--nevoa-escuro); }
 .ia__ex { margin-top: .45rem; font-size: .95rem; color: var(--ouro-claro) !important; }
+.ia__nota { margin-top: 1.5rem; font-size: .9rem; color: var(--nevoa-escuro); }
 .ia__more { margin-top: 2rem; color: var(--branco); border-color: rgba(255,255,255,.4); }
 .ia__desk { margin-top: 3.5rem; max-width: 52rem; margin-inline: auto; }
 .chat { gap: .6rem; }

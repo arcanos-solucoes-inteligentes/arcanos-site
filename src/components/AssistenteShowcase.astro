@@ -11,12 +11,13 @@ const { full = false } = Astro.props;
     <ul class="ia__pillars">
       {assistente.pillars.map((p) => (
         <li>
-          <h3>{p.title}</h3>
+          <h3>{p.title}{p.asterisco && "*"}</h3>
           <p>{p.text}</p>
           <p class="ia__ex">{p.example}</p>
         </li>
       ))}
     </ul>
+    <p class="ia__nota">{assistente.notaAcoes}</p>
     {!full && <a class="btn btn--linha ia__more" href="/assistente-ia/">Tudo o que o Marquinhos faz</a>}
   </div>
   <div class="ia__media">

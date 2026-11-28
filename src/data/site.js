@@ -325,6 +325,9 @@ export const faq = [
 export const assistente = {
   name: "Marquinhos",
   promise: "Um assistente que conhece as regras do condomínio e faz o que a sua função permite.",
+  // Asterisco do "Faz": o quanto o Marquinhos pode agir depende do plano (tier do assistente)
+  // e dos módulos contratados (o invocador confere o [RequiresModule] de cada endpoint).
+  notaAcoes: "* O que o Marquinhos pode fazer pelo chat depende do plano contratado e dos módulos que o condomínio tem.",
   pillars: [
     {
       title: "Responde",
@@ -333,6 +336,7 @@ export const assistente = {
     },
     {
       title: "Faz",
+      asterisco: true,
       text: "Monta um cartão com o pedido, pergunta só o que falta e grava depois que a pessoa confirma.",
       example: "“Quero reservar a churrasqueira no sábado à noite” → reserva confirmada."
     },
