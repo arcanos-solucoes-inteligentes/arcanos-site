@@ -20,7 +20,8 @@ const BOTOES = {
   entrar: "link \"Agende uma demonstração\" da página Entrar",
   cartao: "botão do cartão de plano",
   personalizado: "botão \"Montar meu plano\" da seção Personalizado",
-  legenda: "link \"consulte um especialista\" da comparação de planos"
+  legenda: "link \"consulte um especialista\" da comparação de planos",
+  configurador: "configurador \"Monte seu plano\" da página Planos"
 };
 
 /** Nome legível da página de onde a pessoa veio (só o mesmo site conta). */
@@ -64,8 +65,9 @@ export const ETIQUETA = "[Site Arcondo]";
  * @param {string} c.planoNome     nome do plano como aparece no site
  * @param {string|null} c.pagina   página de onde veio
  * @param {string|null} c.botao    chave de BOTOES (parâmetro ?origem=)
+ * @param {string[]} [c.extras]     linhas a mais no corpo (ex.: a configuração do "Monte seu plano")
  */
-export function montarEmail({ para, dados, planoId, planoNome, pagina, botao }) {
+export function montarEmail({ para, dados, planoId, planoNome, pagina, botao, extras = [] }) {
   const assunto = assuntoDe(planoId, planoNome);
   const veioDe = [pagina ? `página ${pagina}` : "acesso direto ao formulário", BOTOES[botao]].filter(Boolean).join(", ");
   const subject = `${ETIQUETA} ${assunto} | ${ou(dados.condominio, "sem condomínio")}`;
@@ -82,6 +84,7 @@ export function montarEmail({ para, dados, planoId, planoNome, pagina, botao }) 
     "",
     "O que mais pesa hoje no condomínio:",
     ou(dados.mensagem),
+    ...(extras.length ? ["", ...extras] : []),
     "",
     "--",
     `${ETIQUETA} Enviado pelo formulário de contato do site arcanossolucoes.com.`

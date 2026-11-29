@@ -1,4 +1,5 @@
 import { montarEmail, paginaDeOrigem, rotuloDoBotao } from "./contato.js";
+import { daUrl, resumoParaEmail } from "./configurador.js";
 
 // Menu mobile
 const menuBtn = document.querySelector("[data-menu]");
@@ -56,6 +57,23 @@ if (form) {
   const pagina = paginaDeOrigem(document.referrer, location.origin);
   const botao = params.get("origem");
   const sincronizar = () => { if (btn && sel) btn.textContent = rotuloDoBotao(sel.value); };
+
+  // Vindo do "Monte seu plano": mostra o que a pessoa escolheu e leva junto no e-mail.
+  const config = daUrl(location.search);
+  const caixaConfig = form.parentElement.querySelector("[data-config]");
+  if (config && caixaConfig) {
+    const linhas = resumoParaEmail(config.selecao, config.faixa).slice(1);
+    const ul = caixaConfig.querySelector("ul");
+    linhas.filter((l) => !l.startsWith("  ") && l !== "Comparativo:").forEach((l) => {
+      const li = document.createElement("li");
+      li.textContent = l;
+      ul.append(li);
+    });
+    caixaConfig.hidden = false;
+    const unidades = form.querySelector("#unidades");
+    const opcao = config.faixa && [...unidades.options].find((o) => o.text.startsWith(config.faixa + " "));
+    if (opcao) unidades.value = opcao.value || opcao.text;
+  }
   sel?.addEventListener("change", sincronizar);
   sincronizar();
 
@@ -75,7 +93,8 @@ if (form) {
       planoId: sel?.value || "",
       planoNome: sel?.selectedOptions[0]?.text || "",
       pagina,
-      botao
+      botao,
+      extras: config ? resumoParaEmail(config.selecao, config.faixa) : []
     });
     if (previa) previa.textContent = `Assunto: ${ultimo.subject}\n\n${ultimo.body}`;
     if (reabrir) reabrir.href = ultimo.url;
