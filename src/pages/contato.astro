@@ -26,6 +26,12 @@ import { company, faixas, plans } from "../data/site.js";
         <p class="muted" style="margin-top:1rem">Já é cliente e precisa de ajuda com o acesso? Veja a página <a class="link" href="/entrar/">Entrar</a>.</p>
       </div>
 
+      <div class="form-col">
+      <div class="cfg-recebido" data-config hidden>
+        <p><b>Sua configuração do "Monte seu plano"</b></p>
+        <ul></ul>
+        <p class="muted"><a class="link" href="/planos/#montar">Voltar e ajustar</a>. Ela vai junto no e-mail.</p>
+      </div>
       <form class="form" data-contact-form data-to={company.contactEmail} novalidate>
         <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required /></div>
         <div class="field">
@@ -76,6 +82,7 @@ import { company, faixas, plans } from "../data/site.js";
           </div>
         </div>
       </form>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { plans, planMatrix, featureGroups, dependencias, implantacao, faixas, faq, onboardingSteps } from "../data/site.js";
+import Configurador from "../components/Configurador.astro";
+import { plans, planMatrix, featureGroups, implantacao, faixas, faq, onboardingSteps } from "../data/site.js";
 // Conteúdo da tabela comercial "Planos e módulos do aplicativo" (nov/2026).
 // O site não publica preços: o valor sai na proposta, pela faixa de apartamentos.
 const adicionais = featureGroups.find((g) => g.id === "adicionais");
@@ -30,7 +31,7 @@ const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : 
             <p class="plan__fit">{p.fit}</p>
             <p class="plan__mods">{p.modules}</p>
             <ul class="checks">{p.items.map((i) => <li>{i}</li>)}</ul>
-            <a class={p.highlight ? "btn btn--ouro" : "btn btn--linha"} href={`/contato/?plano=${p.id}&origem=cartao`}>
+            <a class={p.highlight ? "btn btn--ouro" : "btn btn--linha"} href={p.custom ? "#montar" : `/contato/?plano=${p.id}&origem=cartao`}>
               {p.custom ? "Montar meu plano" : "Pedir proposta"}
             </a>
           </article>
@@ -93,21 +94,14 @@ const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : 
     </div>
   </section>
 
-  <section class="sec sec--noite on-dark" id="personalizado">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <p class="kicker">Plano personalizado</p>
-        <h2 class="h2">Escolha os módulos um a um. A gente confere se a combinação funciona.</h2>
-        <p class="lead muted" style="margin-top:1rem">
-          No Personalizado, o síndico escolhe cada funcionalidade e cada módulo, inclusive a gestão de encomendas,
-          a retirada por QR Code, o Analytics do morador e o Marquinhos. Cada item é contratado separadamente.
-          Alguns dependem de outros para funcionar, e um especialista confere a combinação antes da proposta.
-        </p>
-        <a class="btn btn--ouro mt-2" href="/contato/?plano=personalizado&origem=personalizado">Montar meu plano</a>
+  <section class="sec" id="montar">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Monte seu plano</p>
+        <h2 class="h2">Monte o plano como quem monta um carro.</h2>
+        <p class="lead muted">Marque o que o condomínio precisa. O que depende de outro módulo entra sozinho, com aviso, e o painel compara os planos da tabela com a sua escolha. No fim, envie para um especialista.</p>
       </div>
-      <ul class="deps">
-        {dependencias.map((d) => (<li><b>{d.item}</b><p>{d.rule}</p></li>))}
-      </ul>
+      <Configurador />
     </div>
   </section>
 

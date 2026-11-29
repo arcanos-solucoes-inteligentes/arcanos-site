@@ -1,0 +1,72 @@
+---
+// Configurador "Monte seu plano": a pessoa escolhe o que o condomínio precisa, as dependências
+// entram sozinhas (com aviso), o painel compara os planos da tabela e o resultado vai para o
+// contato. Regras em src/scripts/configurador.js; textos e dependências em src/data/configurador.js.
+import { itens, gruposDoConfigurador, selecaoInicial } from "../data/configurador.js";
+import { faixas } from "../data/site.js";
+import { item } from "../scripts/configurador.js";
+
+const disponivelEm = { qr: "Gestão e Inteligência", analytics: "Inteligência", marquinhos: "Inteligência" };
+const precisaDe = (i) => i.requer.filter((r) => r !== "moradores").map((r) => item(r).nome);
+---
+
+<div class="cfg" data-cfg>
+  <div class="cfg__main">
+    <fieldset class="cfg__passo cfg__faixa">
+      <legend><span class="cfg__num">1</span> Quantos apartamentos tem o condomínio?</legend>
+      <div class="cfg__chips">
+        {faixas.map((f) => (
+          <label class="cfg__chip"><input type="radio" name="cfg-faixa" value={f} data-cfg-faixa /> <span>{f}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="cfg__passo">
+      <h3 class="cfg__titulo"><span class="cfg__num">2</span> Escolha o que o condomínio precisa</h3>
+      {gruposDoConfigurador.map((g) => (
+        <section class={`cfg__grupo cfg__grupo--${g.tipo}`} aria-labelledby={`cfg-g-${g.tipo}`}>
+          <h4 id={`cfg-g-${g.tipo}`}>{g.titulo}</h4>
+          <p class="cfg__gtexto">{g.texto}</p>
+          <ul class="cfg__lista">
+            {itens.filter((i) => i.tipo === g.tipo).map((i) => (
+              <li>
+                <label class="cfg__item" data-cfg-item-wrap={i.id}>
+                  <input type="checkbox" value={i.id} data-cfg-item checked={selecaoInicial.includes(i.id)} disabled={i.tipo === "nucleo"} />
+                  <span class="cfg__marca" aria-hidden="true"></span>
+                  <span class="cfg__corpo">
+                    <span class="cfg__nome">{i.nome}</span>
+                    <span class="cfg__texto">{i.texto}</span>
+                    <span class="cfg__tags">
+                      {disponivelEm[i.id] && <span class="tag tag--plano">{disponivelEm[i.id]}</span>}
+                      {i.tipo === "adicional" && <span class="tag tag--adicionais">Adicional</span>}
+                      {i.tipo === "consulte" && <span class="tag tag--outros">Consulte</span>}
+                      {i.tipo === "nucleo" && <span class="tag">Obrigatório</span>}
+                      {precisaDe(i).length > 0 && i.tipo !== "base" && <span class="cfg__req">Precisa de: {precisaDe(i).join(", ")}</span>}
+                    </span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <aside class="cfg__resumo" aria-label="Resumo do seu plano">
+    <p class="cfg__rtitulo"><span class="cfg__num">3</span> Seu plano</p>
+    <p class="cfg__contagem" data-cfg-contagem></p>
+    <ul class="cfg__avisos" data-cfg-avisos aria-live="polite"></ul>
+    <div class="cfg__rec" data-cfg-rec></div>
+    <p class="cfg__ctitulo">Como cada plano atende</p>
+    <ul class="cfg__comp" data-cfg-comp></ul>
+    <a class="btn btn--ouro cfg__enviar" href="/contato/?plano=personalizado&origem=configurador" data-cfg-enviar>Enviar minha configuração</a>
+    <button type="button" class="cfg__limpar" data-cfg-limpar>Recomeçar</button>
+    <p class="cfg__obs">Sem preços aqui: um especialista confere a combinação e responde com a proposta.</p>
+  </aside>
+</div>
+<noscript><p class="muted">O configurador precisa de JavaScript. Você pode <a class="link" href="/contato/?plano=personalizado&origem=configurador">falar com um especialista</a> e contar o que precisa.</p></noscript>
+
+<script>
+  import "../scripts/configurador-ui.js";
+</script>

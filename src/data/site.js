@@ -319,17 +319,6 @@ export const planMatrix = {
   ]
 };
 
-// O que depende do quê, para montar o Personalizado sem combinação que não funciona.
-// Evidência no código: PARKING_MAP fica sobre o PARKING_SPOTS (ParkingMapsController);
-// as ações do Marquinhos passam pelo [RequiresModule] do endpoint (AssistantEndpointInvoker).
-export const dependencias = [
-  { item: "Retirada por QR Code e Analytics do morador", rule: "Funcionam sobre a Gestão de encomendas." },
-  { item: "Gestão de vagas", rule: "Usa o cadastro de moradores e unidades e o cadastro de veículos." },
-  { item: "Mapa e sorteio de vagas", rule: "Só funcionam com o módulo Gestão de vagas contratado." },
-  { item: "Validação externa de reservas", rule: "Faz parte de Reservas de ambientes e não é contratada separadamente." },
-  { item: "Chamados e ouvidoria; Controle de acesso e visitantes", rule: "Cada par é um único módulo e vem junto." },
-  { item: "Marquinhos agindo pelo chat", rule: "Ele só reserva, autoriza visitante, abre chamado ou publica comunicado se o módulo correspondente estiver contratado. Sem esses módulos, continua respondendo pelos documentos do condomínio." }
-];
 
 export const faq = [
   {
