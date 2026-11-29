@@ -3,7 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import CtaBand from "../components/CtaBand.astro";
 import VagasShowcase from "../components/VagasShowcase.astro";
-import { featureGroups } from "../data/site.js";
+import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
+import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
+import DevicesVideo from "../components/DevicesVideo.astro";
+import Devices from "../components/Devices.astro";
+import { featureGroups, productMedia } from "../data/site.js";
+const video = productMedia === "video";
 ---
 
 <BaseLayout
@@ -42,6 +47,19 @@ import { featureGroups } from "../data/site.js";
           </ul>
         </div>
       ))}
+    </div>
+  </section>
+
+  <section class="sec sec--branco" id="cuidados-encomenda">
+    <div class="wrap split split--cuidados">
+      <CuidadosEncomenda cabecalho />
+      {video ? <DevicesVideo /> : <Devices />}
+    </div>
+  </section>
+
+  <section class="sec" id="relatorios">
+    <div class="wrap">
+      <RelatoriosDestaque />
     </div>
   </section>
 

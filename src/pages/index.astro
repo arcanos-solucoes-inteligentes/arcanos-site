@@ -2,11 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroArt from "../components/HeroArt.astro";
 import Devices from "../components/Devices.astro";
-import AdminPanel from "../components/AdminPanel.astro";
 import DevicesVideo from "../components/DevicesVideo.astro";
-import PanelVideo from "../components/PanelVideo.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssistenteShowcase from "../components/AssistenteShowcase.astro";
+import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
+import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
 import { productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
 
 const video = productMedia === "video";
@@ -105,7 +105,6 @@ const coreGroups = ["base", "plano", "adicionais"].map((id) => featureGroups.fin
               Do outro lado, o morador vê a encomenda no app assim que ela é registrada.
             </p>
             <ul class="checks">
-              <li>Retirada urgente separada do resto, com instrução para cada tipo</li>
               <li>Retirada pelo QR Code da portaria, confirmada pelo porteiro</li>
               <li>Retirada por terceiros com autorização do morador</li>
             </ul>
@@ -127,6 +126,7 @@ const coreGroups = ["base", "plano", "adicionais"].map((id) => featureGroups.fin
         )}
         {video ? <DevicesVideo /> : <Devices />}
       </div>
+      <CuidadosEncomenda />
     </div>
   </section>
 
@@ -151,23 +151,10 @@ const coreGroups = ["base", "plano", "adicionais"].map((id) => featureGroups.fin
     </div>
   </section>
 
-  <!-- 5. Visão do síndico -->
+  <!-- 5. Relatórios que explicam -->
   <section class="sec sec--branco">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">Para o síndico</p>
-        <h2 class="h2">Responda ao conselho com dados, não com memória.</h2>
-        <p class="lead muted" style="margin-top:1rem">
-          Quantas encomendas chegaram, quais estão paradas, quem estava de plantão, quais reservas foram
-          aprovadas. Tudo em relatório, com exportação em PDF e planilha.
-        </p>
-        <ul class="checks mt-2">
-          <li>Produtividade da portaria por porteiro</li>
-          <li>Trilha de auditoria das operações sensíveis</li>
-          <li>Comunicados com escolha de canal: push, e-mail ou ambos</li>
-        </ul>
-      </div>
-      {video ? <PanelVideo /> : <AdminPanel />}
+    <div class="wrap">
+      <RelatoriosDestaque />
     </div>
   </section>
 

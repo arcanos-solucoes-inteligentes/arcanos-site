@@ -1,0 +1,26 @@
+---
+// Destaque "cuidados com a encomenda": quatro situações que a gestão de encomendas resolve.
+// `cabecalho` mostra o título e a introdução (na home o título já vem da seção).
+import { cuidadosEncomenda } from "../data/site.js";
+const { cabecalho = false } = Astro.props;
+---
+
+<div class="cuidados-bloco">
+  {cabecalho && (
+    <div class="sec-head">
+      <p class="kicker">Encomendas</p>
+      <h2 class="h2">{cuidadosEncomenda.titulo}</h2>
+      <p class="lead muted">{cuidadosEncomenda.intro}</p>
+    </div>
+  )}
+  {!cabecalho && <h3 class="cuidados__titulo">{cuidadosEncomenda.titulo}</h3>}
+  <ul class="cuidados">
+    {cuidadosEncomenda.itens.map((c) => (
+      <li>
+        <h4>{c.titulo}</h4>
+        <p>{c.texto}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="fnote fnote--lg cuidados__nota">{cuidadosEncomenda.nota}</p>
+</div>

@@ -111,6 +111,41 @@ export const packageJourney = [
   }
 ];
 
+// Destaque 1: o que a gestão de encomendas resolve além do cadastro de pacote.
+// Evidência: no código nenhum destes tem módulo próprio (são parte de PACKAGES), e o
+// condomínio DEMO mostra cada um (retirada urgente no vídeo da portaria; MEI e irmão
+// vinculados à Ana, A-101; Bruno, A-102, viajando com "retenha as encomendas").
+export const cuidadosEncomenda = {
+  titulo: "Os cuidados que fazem a encomenda chegar à pessoa certa.",
+  intro: "Situações do dia a dia da portaria que um cadastro simples de pacote não resolve.",
+  // Decisão comercial (28/11): ficam em "Consulte", fora da tabela de planos.
+  nota: "Disponibilidade conforme a proposta. Consulte para o seu condomínio.",
+  itens: [
+    { titulo: "Retirada urgente", texto: "Remédio, perecível e correspondência judicial vão para o topo da portaria, com a instrução de cada tipo e o tempo de espera." },
+    { titulo: "Destinatário vinculado", texto: "Pacote no nome da empresa do morador ou de um parente cai na unidade certa, sem o porteiro precisar adivinhar." },
+    { titulo: "Morador viajando", texto: "Com a ausência avisada no app, a portaria vê a instrução de guardar as encomendas até a volta." },
+    { titulo: "A unidade inteira sabe", texto: "O aviso vai para o destinatário e, se ele quiser, para os outros moradores do apartamento." }
+  ]
+};
+
+// Destaque 2: relatórios que escrevem a leitura do período, não só os números.
+// O exemplo é o texto que o relatório gerou no DEMO (aba Encomendas, 90 dias).
+// A análise fica nos Relatórios Avançados (REPORTS_ADVANCED), que associamos aos
+// níveis "gerenciais" e "ampliados" da tabela comercial.
+export const relatoriosQueExplicam = {
+  titulo: "Relatórios que explicam o que está acontecendo.",
+  texto: "Além dos números, o relatório escreve a leitura do período: onde estão os atrasos, o que melhorou e o que pede atenção. O síndico chega na reunião com a conclusão, não só com a planilha.",
+  exemplo: "75% dos atrasos estão em poucas unidades. Uma abordagem direcionada a essas unidades resolve a maior parte do problema.",
+  exemploFonte: "Leitura gerada pelo relatório de encomendas, no condomínio de demonstração",
+  itens: [
+    "Leitura escrita do período, com o que pede atenção",
+    "Nível de serviço: quantas encomendas saem em até 24 horas",
+    "Produtividade da portaria por porteiro",
+    "Exportação em PDF e planilha"
+  ],
+  nota: "A leitura escrita faz parte dos relatórios gerenciais e ampliados (planos Gestão e Inteligência)."
+};
+
 // Catálogo de funcionalidades, organizado pela tabela comercial
 // ("Planos e módulos do aplicativo", nov/2026): o que vem em todos os planos, o que
 // depende do plano, os 6 módulos adicionais e o que existe no app mas ainda não está
@@ -159,7 +194,10 @@ export const featureGroups = [
     summary: "Já existem no app, mas ainda não fazem parte da tabela de planos. Consulte a disponibilidade para o seu condomínio.",
     features: [
       { name: "Modo Expresso", text: "Leitura da etiqueta pela câmera para registrar várias encomendas em sequência.", tag: "Consulte" },
-      { name: "Encomendas especiais", text: "Fluxo próprio para correspondência judicial e medicamentos.", tag: "Consulte" },
+      { name: "Retirada urgente", text: "Remédio, perecível e correspondência judicial no topo da portaria, com a instrução de cada tipo.", tag: "Consulte" },
+      { name: "Destinatário vinculado", text: "Pacote no nome da empresa ou de um parente do morador cai na unidade certa.", tag: "Consulte" },
+      { name: "Morador viajando", text: "Com a ausência avisada no app, a portaria guarda as encomendas até a volta.", tag: "Consulte" },
+      { name: "Aviso à unidade inteira", text: "O aviso de encomenda vai também para os outros moradores do apartamento.", tag: "Consulte" },
       { name: "Mapa da garagem", text: "Planta da garagem com a situação de cada vaga. Sem planta? O sistema desenha uma.", tag: "Consulte", note: "Requer o módulo Gestão de vagas." },
       { name: "Sorteio de vagas", text: "Sorteio auditável, com impressão do resultado para a ata.", tag: "Consulte", note: "Requer o módulo Gestão de vagas." },
       { name: "Chaves", text: "Empréstimo e devolução de chaves registrados pela portaria.", tag: "Consulte" },
@@ -325,6 +363,9 @@ export const faq = [
 export const assistente = {
   name: "Marquinhos",
   promise: "Um assistente que conhece as regras do condomínio e faz o que a sua função permite.",
+  // Asterisco do "Faz": o quanto o Marquinhos pode agir depende do plano (tier do assistente)
+  // e dos módulos contratados (o invocador confere o [RequiresModule] de cada endpoint).
+  notaAcoes: "* O que o Marquinhos pode fazer pelo chat depende do plano contratado e dos módulos que o condomínio tem.",
   pillars: [
     {
       title: "Responde",
@@ -333,6 +374,7 @@ export const assistente = {
     },
     {
       title: "Faz",
+      asterisco: true,
       text: "Monta um cartão com o pedido, pergunta só o que falta e grava depois que a pessoa confirma.",
       example: "“Quero reservar a churrasqueira no sábado à noite” → reserva confirmada."
     },
