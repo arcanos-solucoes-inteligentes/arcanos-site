@@ -15,11 +15,11 @@ export const company = {
   brandQuote: "Tecnologia só faz sentido quando aproxima pessoas."
 };
 
-// Endereços do aplicativo. Hoje o app de produção está montado em
-// /condosmart/teg-vm (ver condominio-web/src/utils/resolveBasename.js).
-// TODO(produto): quando existir um endereço único para todos os condomínios
-// (recomendado: app.arcanossolucoes.com), trocar apenas `appBaseUrl`.
-const appBaseUrl = "https://www.arcanossolucoes.com/condosmart/teg-vm";
+// Endereços do aplicativo. O app de produção está montado na raiz de
+// www.arcanossolucoes.com (alinhado ao start_url "/" do PWA).
+// TODO(produto): quando existir um endereço único dedicado (ex: app.arcanossolucoes.com),
+// trocar apenas `appBaseUrl`.
+const appBaseUrl = "https://www.arcanossolucoes.com";
 
 export const app = {
   baseUrl: appBaseUrl,

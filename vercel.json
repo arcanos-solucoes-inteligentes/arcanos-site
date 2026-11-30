@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://www.arcanossolucoes.com/api/:path*"
+    }
+  ],
+  "redirects": [
+    { "source": "/condosmart/:path*", "destination": "https://www.arcanossolucoes.com/condosmart/:path*", "permanent": false },
+    { "source": "/login", "destination": "https://www.arcanossolucoes.com/login", "permanent": false },
+    { "source": "/esqueci-senha", "destination": "https://www.arcanossolucoes.com/esqueci-senha", "permanent": false },
+    { "source": "/redefinir-senha", "destination": "https://www.arcanossolucoes.com/redefinir-senha", "permanent": false },
+    { "source": "/convite", "destination": "https://www.arcanossolucoes.com/convite", "permanent": false },
+    { "source": "/emergencia", "destination": "https://www.arcanossolucoes.com/emergencia", "permanent": false },
+    { "source": "/inicio", "destination": "https://www.arcanossolucoes.com/inicio", "permanent": false },
+    { "source": "/sem-acesso", "destination": "https://www.arcanossolucoes.com/sem-acesso", "permanent": false },
+    { "source": "/passe", "destination": "https://www.arcanossolucoes.com/passe", "permanent": false },
+    { "source": "/validar-reserva", "destination": "https://www.arcanossolucoes.com/validar-reserva", "permanent": false },
+    { "source": "/assistente", "destination": "https://www.arcanossolucoes.com/assistente", "permanent": false },
+    { "source": "/ajuda", "destination": "https://www.arcanossolucoes.com/ajuda", "permanent": false },
+    { "source": "/gestora", "destination": "https://www.arcanossolucoes.com/gestora", "permanent": false },
+    { "source": "/gestora/:path*", "destination": "https://www.arcanossolucoes.com/gestora/:path*", "permanent": false },
+    { "source": "/morador", "destination": "https://www.arcanossolucoes.com/morador", "permanent": false },
+    { "source": "/morador/:path*", "destination": "https://www.arcanossolucoes.com/morador/:path*", "permanent": false },
+    { "source": "/porteiro", "destination": "https://www.arcanossolucoes.com/porteiro", "permanent": false },
+    { "source": "/porteiro/:path*", "destination": "https://www.arcanossolucoes.com/porteiro/:path*", "permanent": false },
+    { "source": "/admin", "destination": "https://www.arcanossolucoes.com/admin", "permanent": false },
+    { "source": "/admin/:path*", "destination": "https://www.arcanossolucoes.com/admin/:path*", "permanent": false },
+    { "source": "/colaborador/:path*", "destination": "https://www.arcanossolucoes.com/colaborador/:path*", "permanent": false },
+    { "source": "/ouvidoria/:path*", "destination": "https://www.arcanossolucoes.com/ouvidoria/:path*", "permanent": false },
+    { "source": "/entrar/:slug", "destination": "https://www.arcanossolucoes.com/entrar/:slug", "permanent": false }
+  ]
+}
