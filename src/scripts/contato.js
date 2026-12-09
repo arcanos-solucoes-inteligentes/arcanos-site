@@ -36,6 +36,14 @@ export function paginaDeOrigem(referrer, origin) {
   }
 }
 
+/** Marca no link do contato que a pessoa abriu o vídeo do Personalizado. */
+export function marcarVideo(href) {
+  const [caminho, busca = ""] = href.split("?");
+  const p = new URLSearchParams(busca);
+  p.set("video", "1");
+  return `${caminho}?${p.toString()}`;
+}
+
 /** Assunto conforme a intenção: proposta de um plano, plano personalizado ou demonstração. */
 export function assuntoDe(planoId, planoNome) {
   if (planoId === "personalizado") return "Montar um plano personalizado";
@@ -65,9 +73,10 @@ export const ETIQUETA = "[Site Arcondo]";
  * @param {string} c.planoNome     nome do plano como aparece no site
  * @param {string|null} c.pagina   página de onde veio
  * @param {string|null} c.botao    chave de BOTOES (parâmetro ?origem=)
+ * @param {boolean} [c.video]      abriu o vídeo do Personalizado antes de pedir contato
  * @param {string[]} [c.extras]     linhas a mais no corpo (ex.: a configuração do "Monte seu plano")
  */
-export function montarEmail({ para, dados, planoId, planoNome, pagina, botao, extras = [] }) {
+export function montarEmail({ para, dados, planoId, planoNome, pagina, botao, video = false, extras = [] }) {
   const assunto = assuntoDe(planoId, planoNome);
   const veioDe = [pagina ? `página ${pagina}` : "acesso direto ao formulário", BOTOES[botao]].filter(Boolean).join(", ");
   const subject = `${ETIQUETA} ${assunto} | ${ou(dados.condominio, "sem condomínio")}`;
@@ -75,6 +84,7 @@ export function montarEmail({ para, dados, planoId, planoNome, pagina, botao, ex
     `Pedido: ${assunto}`,
     `Plano de interesse: ${planoId ? planoNome : "Ainda não sei"}`,
     `Veio de: ${veioDe}`,
+    ...(video ? ["Abriu o vídeo do plano Personalizado: sim"] : []),
     "",
     `Nome: ${ou(dados.nome)}`,
     `Função: ${ou(dados.funcao)}`,

@@ -11,7 +11,7 @@
     "build": "node ./scripts/run-astro.mjs build",
     "preview": "node ./scripts/run-astro.mjs preview",
     "check": "node ./scripts/run-astro.mjs check",
-    "test": "node --test scripts/testes/configurador.test.mjs"
+    "test": "node --test scripts/testes/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
