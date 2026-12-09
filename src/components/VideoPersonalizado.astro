@@ -1,0 +1,32 @@
+---
+// Vídeo do plano Personalizado (56 s, legendas na imagem). Nada do vídeo é baixado antes do clique.
+// O nome do arquivo leva a versão: ao trocar o vídeo, crie -v2, assim ninguém vê o antigo do cache.
+const largo = "/videos/personalizado-largo-v1";
+const alto = "/videos/personalizado-alto-v1";
+---
+
+<div class="vplano">
+  <div class="vplano__tela" data-vplano data-largo={`${largo}.mp4`} data-alto={`${alto}.mp4`}>
+    <a class="vplano__abrir" href={`${largo}.mp4`} data-vplano-abrir aria-label="Assistir ao vídeo do plano Personalizado, 56 segundos, com música e legendas">
+      <picture>
+        <source media="(max-width: 700px)" srcset={`${alto}.jpg`} width="864" height="1080" />
+        <img src={`${largo}.jpg`} width="1600" height="900" loading="lazy" alt="" />
+      </picture>
+      <span class="vplano__botao" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z" /></svg>
+        Assistir, 56 segundos
+      </span>
+    </a>
+  </div>
+  <details class="vplano__texto">
+    <summary>Ler o texto do vídeo</summary>
+    <p>“Mas o nosso prédio precisa de tudo isso?” Boa pergunta. Talvez não.</p>
+    <p>Este tem 24 apartamentos e nenhum porteiro. O que dá trabalho é o salão e o aviso que ninguém lê: Moradores, Reservas e Comunicados. Este tem três torres e uma portaria que não para: Moradores, Encomendas, Retirada por QR Code, Visitantes e Relatórios. Este já resolveu a portaria, falta a garagem: Moradores, Veículos e Vagas. O mesmo sistema, três escolhas diferentes.</p>
+    <p>Aqui é você quem monta. Comece pelo que incomoda. Se um item depende de outro, ele entra junto e a tela avisa. Mudou de ideia? Desmarque. Se um plano pronto atender melhor, a própria tela diz. Depois, um especialista confere com você. A proposta sai só com o que ficou.</p>
+    <p>O que o seu prédio resolveria primeiro?</p>
+  </details>
+</div>
+
+<script>
+  import "../scripts/video-plano.js";
+</script>

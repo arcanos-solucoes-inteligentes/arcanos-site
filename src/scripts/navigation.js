@@ -94,6 +94,7 @@ if (form) {
       planoNome: sel?.selectedOptions[0]?.text || "",
       pagina,
       botao,
+      video: params.get("video") === "1",
       extras: config ? resumoParaEmail(config.selecao, config.faixa) : []
     });
     if (previa) previa.textContent = `Assunto: ${ultimo.subject}\n\n${ultimo.body}`;

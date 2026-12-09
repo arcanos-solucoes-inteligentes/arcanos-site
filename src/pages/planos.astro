@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Configurador from "../components/Configurador.astro";
+import VideoPersonalizado from "../components/VideoPersonalizado.astro";
 import { plans, planMatrix, featureGroups, implantacao, faixas, faq, onboardingSteps } from "../data/site.js";
 // Conteúdo da tabela comercial "Planos e módulos do aplicativo" (nov/2026).
 // O site não publica preços: o valor sai na proposta, pela faixa de apartamentos.
@@ -101,6 +102,7 @@ const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : 
         <h2 class="h2">Monte o plano como quem monta um carro.</h2>
         <p class="lead muted">Marque o que o condomínio precisa. O que depende de outro módulo entra sozinho, com aviso, e o painel compara os planos da tabela com a sua escolha. No fim, envie para um especialista.</p>
       </div>
+      <VideoPersonalizado />
       <Configurador />
     </div>
   </section>
