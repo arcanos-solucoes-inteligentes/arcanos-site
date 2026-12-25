@@ -320,6 +320,30 @@ export const planMatrix = {
 };
 
 
+// Teste gratuito (/teste-gratis/). As regras são as do sistema (Modo Deus > Testes > Regras): mudou lá, mude aqui.
+export const teste = {
+  dias: 14,
+  etapas: [
+    { title: "Pedido", text: "Você conta sobre o condomínio e nós respondemos por e-mail ou telefone. As vagas são limitadas, para acompanharmos cada teste de perto." },
+    { title: "Preparação", text: "Cadastramos o condomínio e os moradores, treinamos a portaria e marcamos a reunião de decisão com o síndico e o conselho." },
+    { title: "Uso de verdade", text: "A primeira encomenda registrada inicia os 14 dias. A nossa equipe acompanha o uso com você." },
+    { title: "Decisão", text: "Na reunião, mostramos os números do teste. Se o condomínio quiser continuar, fazemos a proposta." }
+  ],
+  inclui: [
+    "Registro de encomendas pela câmera, com aviso ao morador",
+    "Retirada com QR Code e registro de quem entregou e quem retirou",
+    "Comunicados do síndico para os moradores",
+    "Reserva de áreas comuns, se o condomínio quiser testar também"
+  ],
+  faq: [
+    { q: "Precisa de cartão de crédito?", a: "Não. Não pedimos cartão nem dado de pagamento para testar." },
+    { q: "O teste vira contrato sozinho?", a: "Não. Só existe contrato se o condomínio decidir continuar e assinar a proposta." },
+    { q: "O que acontece no fim dos 14 dias?", a: "O sistema para de aceitar registros novos. O condomínio ainda consulta e exporta os dados por mais 15 dias." },
+    { q: "E os dados dos moradores?", a: "Antes de começar, o condomínio assina um termo de tratamento de dados. Se não quiser continuar, os dados do teste são apagados depois do prazo de consulta." },
+    { q: "Quem pode pedir?", a: "Síndicos, conselhos e administradoras, com um condomínio que ainda não é cliente. Cada condomínio testa uma vez." }
+  ]
+};
+
 export const faq = [
   {
     q: "Precisa instalar alguma coisa?",

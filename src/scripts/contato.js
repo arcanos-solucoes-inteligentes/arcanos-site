@@ -9,7 +9,8 @@ const PAGINAS = {
   "/seguranca/": "Segurança e LGPD",
   "/planos/": "Planos",
   "/entrar/": "Entrar",
-  "/contato/": "Contato"
+  "/contato/": "Contato",
+  "/teste-gratis/": "Teste grátis"
 };
 
 const BOTOES = {
@@ -20,6 +21,7 @@ const BOTOES = {
   entrar: "link \"Agende uma demonstração\" da página Entrar",
   cartao: "botão do cartão de plano",
   personalizado: "botão \"Montar meu plano\" da seção Personalizado",
+  teste: "botão \"Pedir teste grátis\"",
   legenda: "link \"consulte um especialista\" da comparação de planos",
   configurador: "configurador \"Monte seu plano\" da página Planos"
 };
@@ -44,9 +46,10 @@ export function marcarVideo(href) {
   return `${caminho}?${p.toString()}`;
 }
 
-/** Assunto conforme a intenção: proposta de um plano, plano personalizado ou demonstração. */
+/** Assunto conforme a intenção: teste grátis, proposta de um plano, plano personalizado ou demonstração. */
 export function assuntoDe(planoId, planoNome) {
   if (planoId === "personalizado") return "Montar um plano personalizado";
+  if (planoId === "teste") return "Teste grátis de 14 dias";
   if (planoId) return `Proposta do plano ${planoNome}`;
   return "Agendar demonstração";
 }
@@ -54,6 +57,7 @@ export function assuntoDe(planoId, planoNome) {
 /** Texto do botão de enviar, com o mesmo nome da ação que a pessoa escolheu. */
 export function rotuloDoBotao(planoId) {
   if (planoId === "personalizado") return "Montar meu plano";
+  if (planoId === "teste") return "Pedir teste grátis";
   if (planoId) return "Pedir proposta";
   return "Pedir demonstração";
 }
@@ -69,7 +73,7 @@ export const ETIQUETA = "[Site Arcondo]";
  * @param {object} c
  * @param {string} c.para          e-mail da Arcanos
  * @param {object} c.dados         campos do formulário
- * @param {string} c.planoId       "" | "essencial" | "gestao" | "inteligencia" | "personalizado"
+ * @param {string} c.planoId       "" | "essencial" | "gestao" | "inteligencia" | "personalizado" | "teste"
  * @param {string} c.planoNome     nome do plano como aparece no site
  * @param {string|null} c.pagina   página de onde veio
  * @param {string|null} c.botao    chave de BOTOES (parâmetro ?origem=)
