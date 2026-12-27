@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+import { teste } from "../data/site.js";
+const pedir = "/contato/?plano=teste&origem=teste";
+---
+
+<BaseLayout
+  path="/teste-gratis/"
+  title={`Teste grátis de ${teste.dias} dias | Arcondo`}
+  description={`Use o Arcondo na portaria do seu condomínio por ${teste.dias} dias, sem cartão de crédito e sem virar contrato sozinho.`}
+>
+  <PageHead
+    kicker="Teste grátis"
+    title={`${teste.dias} dias com o Arcondo na sua portaria.`}
+    lead="Sem cartão de crédito. O teste não vira contrato sozinho: no fim, o condomínio decide."
+  >
+    <p style="margin-top:1.75rem"><a class="btn btn--ouro" href={pedir}>Pedir teste grátis</a></p>
+  </PageHead>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">Como funciona</h2>
+        <p class="lead muted">Os dias só começam a contar quando a portaria registra a primeira encomenda. A preparação não gasta o seu prazo.</p>
+      </div>
+      <ol class="steps" role="list">
+        {teste.etapas.map((e) => (<li><h3>{e.title}</h3><p>{e.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">O que o condomínio usa no teste</h2>
+        <p class="lead muted">O bastante para a portaria e os moradores sentirem a diferença no dia a dia.</p>
+      </div>
+      <ul class="checks">{teste.inclui.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">Perguntas sobre o teste</h2></div>
+      <div class="faq">
+        {teste.faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <p class="mt-2"><a class="btn btn--ouro" href={pedir}>Pedir teste grátis</a></p>
+    </div>
+  </section>
+</BaseLayout>

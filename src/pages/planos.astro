@@ -4,7 +4,7 @@ import PageHead from "../components/PageHead.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Configurador from "../components/Configurador.astro";
 import VideoPersonalizado from "../components/VideoPersonalizado.astro";
-import { plans, planMatrix, featureGroups, implantacao, faixas, faq, onboardingSteps } from "../data/site.js";
+import { plans, planMatrix, featureGroups, implantacao, faixas, faq, onboardingSteps, teste } from "../data/site.js";
 // Conteúdo da tabela comercial "Planos e módulos do aplicativo" (nov/2026).
 // O site não publica preços: o valor sai na proposta, pela faixa de apartamentos.
 const adicionais = featureGroups.find((g) => g.id === "adicionais");
@@ -42,6 +42,7 @@ const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : 
         <p>O valor depende da faixa de apartamentos do condomínio:</p>
         <ul>{faixas.map((f) => <li>{f}</li>)}</ul>
       </div>
+      <p class="mt-2">Quer ver na prática antes? <a class="link" href="/teste-gratis/">Teste grátis por {teste.dias} dias, sem cartão</a>.</p>
       <p class="muted plans-nota">** Marquinhos: ativação após homologação. Detalhes na comparação abaixo.</p>
     </div>
   </section>
@@ -112,7 +113,7 @@ const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : 
       <div class="sec-head">
         <h2 class="h2">Do primeiro contato à portaria operando sozinha.</h2>
       </div>
-      <ol class="steps">
+      <ol class="steps" role="list">
         {onboardingSteps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
       </ol>
       <div class="impl">

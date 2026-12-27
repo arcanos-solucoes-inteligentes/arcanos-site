@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
-import { company, faixas, plans } from "../data/site.js";
+import { company, faixas, plans, teste } from "../data/site.js";
 // TODO(marketing): trocar o envio por mailto por um formulário com CRM
 // (ex.: HubSpot ou RD Station) para não depender do cliente de e-mail do visitante.
 ---
@@ -60,6 +60,7 @@ import { company, faixas, plans } from "../data/site.js";
           <select id="plano" name="plano" data-plano>
             <option value="">Ainda não sei</option>
             {plans.map((p) => <option value={p.id}>{p.name}</option>)}
+            <option value="teste">Quero o teste grátis de {teste.dias} dias</option>
           </select>
         </div>
         <div class="field field--full"><label for="telefone">Telefone ou WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" /></div>
