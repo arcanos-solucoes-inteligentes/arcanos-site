@@ -6,8 +6,8 @@ import { itens, gruposDoConfigurador, selecaoInicial } from "../data/configurado
 import { faixas } from "../data/site.js";
 import { item } from "../scripts/configurador.js";
 
-const disponivelEm = { qr: "Gestão e Inteligência", analytics: "Inteligência", marquinhos: "Inteligência" };
-const precisaDe = (i) => i.requer.filter((r) => r !== "moradores").map((r) => item(r).nome);
+const disponivelEm: Record<string, string> = { qr: "Gestão e Inteligência", analytics: "Inteligência", marquinhos: "Inteligência" };
+const precisaDe = (i: { requer: string[] }) => i.requer.filter((r) => r !== "moradores").map((r) => item(r)?.nome ?? r);
 ---
 
 <div class="cfg" data-cfg>

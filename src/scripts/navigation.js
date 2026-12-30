@@ -87,6 +87,7 @@ if (form) {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const d = Object.fromEntries(new FormData(form));
+    const faixaAtual = d.unidades ? String(d.unidades).replace(/\s+apartamentos$/, "") : config?.faixa || null;
     ultimo = montarEmail({
       para: form.dataset.to,
       dados: d,
@@ -95,7 +96,7 @@ if (form) {
       pagina,
       botao,
       video: params.get("video") === "1",
-      extras: config ? resumoParaEmail(config.selecao, config.faixa) : []
+      extras: config ? resumoParaEmail(config.selecao, faixaAtual) : []
     });
     if (previa) previa.textContent = `Assunto: ${ultimo.subject}\n\n${ultimo.body}`;
     if (reabrir) reabrir.href = ultimo.url;

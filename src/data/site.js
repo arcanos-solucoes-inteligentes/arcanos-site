@@ -151,6 +151,11 @@ export const relatoriosQueExplicam = {
 // depende do plano, os 6 módulos adicionais e o que existe no app mas ainda não está
 // na tabela. Regra de comunicação (docs/conteudo-do-site.md): nada em desenvolvimento
 // é anunciado como pronto, e o site não publica preços.
+/**
+ * @typedef {{ name: string; text: string; tag?: string; note?: string; status?: string }} FeatureItem
+ * @typedef {{ id: string; title: string; summary: string; features: FeatureItem[] }} FeatureGroup
+ */
+/** @type {FeatureGroup[]} */
 export const featureGroups = [
   {
     id: "base",

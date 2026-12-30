@@ -7,8 +7,8 @@ import VideoPersonalizado from "../components/VideoPersonalizado.astro";
 import { plans, planMatrix, featureGroups, implantacao, faixas, faq, onboardingSteps, teste } from "../data/site.js";
 // Conteúdo da tabela comercial "Planos e módulos do aplicativo" (nov/2026).
 // O site não publica preços: o valor sai na proposta, pela faixa de apartamentos.
-const adicionais = featureGroups.find((g) => g.id === "adicionais");
-const marca = (v) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : v.startsWith("Contratar") ? "contratar" : "nivel");
+const adicionais = featureGroups.find((g) => g.id === "adicionais")!;
+const marca = (v: string) => (v === "—" ? "nao" : v.startsWith("Incluído") ? "sim" : v.startsWith("Contratar") ? "contratar" : "nivel");
 ---
 
 <BaseLayout
