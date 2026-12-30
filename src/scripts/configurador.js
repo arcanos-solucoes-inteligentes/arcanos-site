@@ -113,13 +113,17 @@ export function avaliarPlanos(selecao) {
   return [...tabela, personalizado];
 }
 
+/** "1 item contratado separadamente" / "N itens contratados separadamente" (ou aviso para 0). */
+export const itensContratados = (n) =>
+  n === 0 ? "somente o núcleo obrigatório (ou itens sob consulta)" : `${n} ${n === 1 ? "item contratado" : "itens contratados"} separadamente`;
+
 /**
  * Escolhe o perfil que melhor atende a configuração.
  * @param {ReturnType<typeof avaliarPlanos>} candidatos  avaliação de Essencial, Gestão, Inteligência e Personalizado
- * @param {{ selecao: string[], faixa: string|null }} contexto
+ * @param {{ selecao: string[], faixa: string|null }} _contexto
  * @returns {{ id: string, motivo: string } | null}  null = sem recomendação (a tela mostra só o comparativo)
  */
-export function escolherPerfil(candidatos, contexto) {
+export function escolherPerfil(candidatos, _contexto) {
   // Sem preços aqui (este arquivo vai para o navegador): o "custo" é relativo.
   // Cada degrau de plano (Essencial 1, Gestão 2, Inteligência 3) e cada adicional à parte valem 1.
   const atendem = candidatos.filter((c) => c.id !== "personalizado" && c.cobre);
@@ -171,7 +175,7 @@ export function resumoParaEmail(selecao, faixa) {
   const rec = escolherPerfil(planos, { selecao, faixa });
   const linha = (rotulo, lista) => (lista.length ? [`${rotulo}: ${lista.join(", ")}`] : []);
   const comparativo = planos.map((c) => {
-    if (c.id === "personalizado") return `  ${c.nome}: ${c.contratados} itens contratados separadamente`;
+    if (c.id === "personalizado") return `  ${c.nome}: ${itensContratados(c.contratados)}`;
     if (!c.cobre) return `  ${c.nome}: não atende (falta ${nomes(c.faltam).join(", ")})`;
     return `  ${c.nome}: atende${c.extras ? `, com ${adicionais(c.extras)} à parte` : ""}${c.sobra ? `, ${c.sobra === 1 ? "sobra" : "sobram"} ${adicionais(c.sobra)} para escolher` : ""}`;
   });

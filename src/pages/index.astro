@@ -10,7 +10,9 @@ import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
 import { productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
 
 const video = productMedia === "video";
-const coreGroups = ["base", "plano", "adicionais"].map((id) => featureGroups.find((g) => g.id === id));
+const coreGroups = ["base", "plano", "adicionais"]
+  .map((id) => featureGroups.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
 ---
 
 <BaseLayout path="/">

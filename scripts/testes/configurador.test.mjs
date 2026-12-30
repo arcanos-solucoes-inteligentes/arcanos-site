@@ -1,7 +1,7 @@
 // Regras do configurador "Monte seu plano".  Rodar:  npm test
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fechar, remover, dependentes, sugestoes, avaliarPlanos, escolherPerfil, paraUrl, daUrl, resumoParaEmail } from "../../src/scripts/configurador.js";
+import { fechar, remover, dependentes, sugestoes, avaliarPlanos, escolherPerfil, paraUrl, daUrl, resumoParaEmail, itensContratados } from "../../src/scripts/configurador.js";
 import { selecaoInicial, itens } from "../../src/data/configurador.js";
 
 const plano = (cands, id) => cands.find((c) => c.id === id);
@@ -108,4 +108,13 @@ test("recomendações de referência (custo relativo, sem preço)", () => {
   assert.equal(rec([...selecaoInicial, "reservas", "comunicados", "acesso"]).id, "inteligencia");
   assert.equal(rec(["reservas"]).id, "personalizado", "deixou o básico de fora");
   assert.match(rec([...selecaoInicial, "qr"]).motivo, /sobra 1 adicional/);
+});
+
+test("pluralização de itens contratados no Personalizado (0, 1 e N)", () => {
+  assert.equal(itensContratados(0), "somente o núcleo obrigatório (ou itens sob consulta)");
+  assert.equal(itensContratados(1), "1 item contratado separadamente");
+  assert.equal(itensContratados(3), "3 itens contratados separadamente");
+  assert.match(resumoParaEmail(fechar([]).selecao, "1 a 50").join("\n"), /Personalizado: somente o núcleo obrigatório/);
+  assert.match(resumoParaEmail(fechar(["reservas"]).selecao, "1 a 50").join("\n"), /Personalizado: 1 item contratado separadamente/);
+  assert.match(resumoParaEmail(fechar(["reservas", "comunicados"]).selecao, "51 a 100").join("\n"), /Personalizado: 2 itens contratados separadamente/);
 });

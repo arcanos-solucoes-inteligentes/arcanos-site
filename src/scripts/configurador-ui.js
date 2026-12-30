@@ -1,5 +1,5 @@
 // Liga a tela do configurador às regras de configurador.js.
-import { fechar, remover, sugestoes, avaliarPlanos, escolherPerfil, paraUrl, item, nomes, adicionais } from "./configurador.js";
+import { fechar, remover, sugestoes, avaliarPlanos, escolherPerfil, paraUrl, item, nomes, adicionais, itensContratados } from "./configurador.js";
 import { selecaoInicial } from "../data/configurador.js";
 
 const raiz = document.querySelector("[data-cfg]");
@@ -21,7 +21,7 @@ if (raiz) {
 
   const linhaPlano = (c, rec) => {
     let txt;
-    if (c.id === "personalizado") txt = `${c.contratados} itens contratados separadamente`;
+    if (c.id === "personalizado") txt = itensContratados(c.contratados);
     else if (!c.cobre) txt = `Não atende: falta ${nomes(c.faltam).join(", ")}`;
     else {
       const partes = ["Atende"];
@@ -48,7 +48,7 @@ if (raiz) {
 
     const conta = (tipo) => sel.filter((id) => item(id).tipo === tipo).length;
     $("[data-cfg-contagem]").textContent =
-      `${sel.length} itens escolhidos, sendo ${conta("adicional")} entre os módulos adicionais, ${conta("plano")} entre os recursos por plano e ${conta("consulte")} sob consulta.`;
+      `${sel.length} ${sel.length === 1 ? "item escolhido" : "itens escolhidos"}, sendo ${conta("adicional")} entre os módulos adicionais, ${conta("plano")} entre os recursos por plano e ${conta("consulte")} sob consulta.`;
 
     const avisosEl = $("[data-cfg-avisos]");
     avisosEl.replaceChildren();
