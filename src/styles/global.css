@@ -652,3 +652,29 @@ ul { margin: 0; padding: 0; list-style: none; }
   .perguntas .tela { max-width: 30rem; }
 }
 @media (max-width: 700px) { .vplano--analises .vplano__tela { aspect-ratio: 9 / 16; } }
+
+/* ---------- Do tamanho do prédio ---------- */
+.portes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.portes > li { display: flex; flex-direction: column; align-items: flex-start; }
+.portes__predio { width: 100%; max-width: 15rem; height: auto; margin-bottom: 1.5rem; }
+.portes__torre { fill: var(--noite); }
+.portes__janela { fill: var(--ouro-claro); }
+.portes h3 { font-size: 1.35rem; }
+.portes__dor { margin: .6rem 0 1.1rem; color: var(--nevoa); }
+.portes__comeco { margin: 1.25rem 0 .75rem; }
+.showcase--claro { padding-top: 4rem; border-top: 1px solid var(--linha); margin-top: 3.5rem; }
+.devices--par figure { margin: 0; }
+.devices--par figcaption { margin-top: .9rem; text-align: center; font-size: .92rem; font-weight: 600; color: var(--nevoa); }
+.passos { margin: 1.5rem 0 0; padding-left: 1.3rem; display: grid; gap: 1rem; }
+.passos li { padding-left: .35rem; }
+.passos li::marker { font-weight: 700; color: var(--ouro-texto); }
+@media (max-width: 960px) {
+  .portes { grid-template-columns: 1fr; gap: 3rem; }
+  .portes > li:first-child { margin-top: -4rem; }
+  .showcase--claro .devices { order: 0; }
+}
+@media (max-width: 560px) {
+  .devices--par { gap: .75rem; }
+  .devices--par .phone { width: min(41vw, 13.5rem); padding: .35rem; border-radius: 20px; }
+  .devices--par .phone__screen { border-radius: 16px; }
+}

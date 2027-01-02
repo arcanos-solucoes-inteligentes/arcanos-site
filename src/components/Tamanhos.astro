@@ -1,0 +1,62 @@
+---
+// "Do tamanho do seu prédio": três jeitos de operar e, embaixo, como fica sem porteiro.
+// Os perfis são os modos de operação do produto (sem portaria, portaria em horário, 24 horas).
+import ProductVideo from "./ProductVideo.astro";
+import { tamanhos } from "../data/site.js";
+const { semPorteiro } = tamanhos;
+---
+
+<div class="sec-head">
+  <h2 class="h2">{tamanhos.titulo}</h2>
+  <p class="lead muted">{tamanhos.intro}</p>
+</div>
+<ul class="portes">
+  {tamanhos.perfis.map((p) => (
+    <li>
+      <svg class="portes__predio" viewBox="0 0 220 120" aria-hidden="true">
+        {p.torres.map(([x, andares, colunas]: number[]) => {
+          const h = andares * 13 + 8;
+          const w = colunas * 13 + 7;
+          return (
+            <g>
+              <rect class="portes__torre" x={x} y={119 - h} width={w} height={h} rx="2" />
+              {Array.from({ length: andares * colunas }, (_, i) => (
+                <rect class="portes__janela" x={x + 7 + (i % colunas) * 13} y={119 - h + 8 + Math.floor(i / colunas) * 13} width="6" height="6" rx="1" />
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+      <h3>{p.nome}</h3>
+      <p class="portes__dor">{p.dor}</p>
+      <ul class="checks">{p.pontos.map((i) => <li>{i}</li>)}</ul>
+      <p class="portes__comeco"><strong>Por onde começar:</strong> {p.comeco}</p>
+      <a class="link" href={`/contato/?origem=${p.origem}`}>{p.link}</a>
+    </li>
+  ))}
+</ul>
+<p class="fnote fnote--lg">{tamanhos.nota}</p>
+
+<div class="showcase showcase--claro" id="sem-porteiro">
+  <div class="showcase__copy">
+    <h3 class="h2" style="font-size:clamp(1.5rem,2.6vw,2rem)">{semPorteiro.titulo}</h3>
+    <ol class="passos">
+      {semPorteiro.passos.map((s) => <li><strong>{s.titulo}</strong> {s.texto}</li>)}
+    </ol>
+    <p class="fnote fnote--lg">{semPorteiro.nota}</p>
+  </div>
+  <div class="devices devices--par">
+    <figure>
+      <div class="phone"><div class="phone__screen phone__screen--video">
+        <ProductVideo name="sem-porteiro-registro-v1" width="390" height="844" label="Quem recebeu a encomenda escolhe o apartamento 201, marca que ela ficou no armário e registra." />
+      </div></div>
+      <figcaption>Quem recebeu</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="phone__screen phone__screen--video">
+        <ProductVideo name="sem-porteiro-retirada-v1" width="390" height="844" label="A moradora vê a senha do armário no aplicativo e confirma que está com a encomenda." />
+      </div></div>
+      <figcaption>Morador</figcaption>
+    </figure>
+  </div>
+</div>

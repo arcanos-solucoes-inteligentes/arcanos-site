@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroArt from "../components/HeroArt.astro";
 import Devices from "../components/Devices.astro";
 import DevicesTelas from "../components/DevicesTelas.astro";
+import Tamanhos from "../components/Tamanhos.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssistenteShowcase from "../components/AssistenteShowcase.astro";
 import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
@@ -24,9 +25,9 @@ const coreGroups = ["base", "plano", "adicionais"]
       <div>
         <h1 class="display">O condomínio em ordem, do portão ao apartamento.</h1>
         <p class="lead">
-          Arcondo é a plataforma da Arcanos para síndicos, administradoras e portarias.
-          Encomendas, visitantes, reservas e comunicados num só lugar, com o Marquinhos, um assistente
-          de IA que responde pelo regimento e faz o que cada um pode fazer.
+          Arcondo é o aplicativo de gestão de condomínios da Arcanos. Serve ao prédio pequeno, sem porteiro,
+          e ao condomínio de várias torres com portaria 24 horas. Encomendas, visitantes, reservas e
+          comunicados num só lugar, com a ajuda do Marquinhos, o assistente de IA.
         </p>
         <div class="hero__ctas">
           <a class="btn btn--ouro" href="/contato/?origem=inicio">Agendar demonstração</a>
@@ -38,11 +39,18 @@ const coreGroups = ["base", "plano", "adicionais"]
     </div>
     <div class="hero__strip">
       <ul class="wrap">
-        <li><strong>Assistente de IA</strong>Responde pelo regimento e faz pelo chat.</li>
+        <li><strong>Com ou sem porteiro</strong>O registro se adapta a quem recebe.</li>
         <li><strong>Módulos por contrato</strong>Ligue só o que o condomínio usa.</li>
         <li><strong>Dados isolados</strong>Cada condomínio separado, com LGPD aplicada.</li>
         <li><strong>Em operação real</strong>Nasceu numa portaria em São Paulo.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Do tamanho do prédio: sem porteiro, em parte do dia e 24 horas -->
+  <section class="sec sec--branco" id="tamanho">
+    <div class="wrap">
+      <Tamanhos />
     </div>
   </section>
 

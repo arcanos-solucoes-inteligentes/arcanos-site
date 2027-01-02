@@ -42,6 +42,14 @@
 - Não pode dizer: que prevê, que aponta a causa, que dá nota, que compara com outros condomínios ou que gera economia.
 - Fontes: `condominio-dados/docs/REGRAS.md` e `condominio-api/docs/ANALISES.md`. Imagens e vídeo com prédios fictícios.
 
+## Tamanhos de condomínio (02/01/2027)
+
+- Três perfis, em `tamanhos` (`src/data/site.js`): sem porteiro, porteiro em parte do dia e portaria 24 horas. São os modos de operação do produto.
+- Pode dizer: quem recebe registra pelo apartamento, e o morador confirma a retirada no app.
+- Não pode dizer: que o app abre o portão, que o armário está incluído ou que correspondência judicial pode ficar no armário.
+- Não citar o plano "Autogestão": ele existe no sistema, mas não está na tabela comercial.
+- Toda tela nova precisa de prazos realistas, nomes fictícios ou cobertos, e o nome "Marquinhos".
+
 ## Preços (28/11/2026)
 
 - O site não publica valores de planos, módulos ou implantação. Mostra as faixas de apartamentos e leva para "Pedir proposta".

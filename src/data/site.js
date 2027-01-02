@@ -9,7 +9,7 @@ export const company = {
   contactEmail: "contato@arcanossolucoes.com",
   title: "Arcondo by Arcanos | Gestão de condomínios: portaria, encomendas e moradores",
   description:
-    "Arcondo é a plataforma da Arcanos que organiza portaria, encomendas, visitantes, reservas e comunicados do condomínio, com rastro de cada ação e conformidade com a LGPD.",
+    "Arcondo organiza encomendas, visitantes, reservas e comunicados do condomínio, do prédio pequeno sem porteiro ao de várias torres com portaria 24 horas.",
   brandLogo: "/images/brand/arcanos-logo-horizontal.png",
   ogImage: "/images/hero/og-arcanos.svg",
   brandQuote: "Tecnologia só faz sentido quando aproxima pessoas."
@@ -41,6 +41,53 @@ export const navigation = [
   { label: "Segurança e LGPD", href: "/seguranca/" },
   { label: "Planos", href: "/planos/" }
 ];
+
+// Três jeitos de operar, do menor ao maior. São os modos de operação do produto (SELF_MANAGED,
+// HYBRID_SCHEDULED e FULL_CONCIERGE), definidos por condomínio na implantação.
+// `torres`: [posição, andares, janelas por andar] do desenho de cada perfil.
+export const tamanhos = {
+  titulo: "Do prédio sem porteiro ao condomínio de várias torres.",
+  intro: "O aplicativo é o mesmo. O que muda é quem recebe as encomendas e quantos módulos fazem sentido.",
+  perfis: [
+    {
+      nome: "Prédio pequeno, sem porteiro",
+      torres: [[2, 3, 3]],
+      dor: "A encomenda fica no hall, e o síndico resolve tudo pelo WhatsApp.",
+      pontos: ["Zelador ou vizinho registra a encomenda, e o morador confirma no app", "Comunicados e cadastro dos moradores fora do grupo de mensagens", "Painel do síndico mais enxuto"],
+      comeco: "plano Essencial, ou um Personalizado só com o que vai usar.",
+      origem: "sem-porteiro",
+      link: "Falar sobre um prédio sem porteiro"
+    },
+    {
+      nome: "Zelador ou porteiro em parte do dia",
+      torres: [[2, 6, 4]],
+      dor: "Às 17h o turno acaba, mas as entregas continuam.",
+      pontos: ["No turno, a entrega é feita por quem está na portaria", "Fora do turno, o morador pega a encomenda e confirma no app", "Cada passagem fica registrada, com data e hora"],
+      comeco: "plano Essencial ou Gestão, com reservas se houver área comum.",
+      origem: "turno",
+      link: "Falar sobre portaria em horário"
+    },
+    {
+      nome: "Portaria 24 horas",
+      torres: [[2, 8, 4], [71, 7, 3], [127, 8, 5]],
+      dor: "Uma ou várias torres, muito volume e pouca visão do conjunto.",
+      pontos: ["Leitura da etiqueta pela câmera e retirada com QR Code", "Visitantes, reservas, vagas e outros módulos, conforme o contrato", "Relatórios gerenciais e o Marquinhos, conforme o plano"],
+      comeco: "plano Gestão ou Inteligência. Os módulos podem entrar aos poucos.",
+      origem: "portaria-24h",
+      link: "Falar sobre portaria 24 horas"
+    }
+  ],
+  nota: "O modo de operação é definido na implantação. Disponibilidade conforme a proposta.",
+  semPorteiro: {
+    titulo: "Sem porteiro, a encomenda também tem registro.",
+    passos: [
+      { titulo: "Alguém recebe.", texto: "O zelador ou um vizinho escolhe o apartamento e diz onde a encomenda ficou. Não aparece nenhum dado do morador." },
+      { titulo: "O morador é avisado.", texto: "No app, ele vê onde ela está. Se ficou no armário, vê também a senha." },
+      { titulo: "Ele pega e confirma.", texto: "Dois toques, e a retirada fica registrada com data e hora." }
+    ],
+    nota: "Correspondência judicial continua sendo entregue em mãos. O armário não faz parte do Arcondo. Gravado com dados fictícios."
+  }
+};
 
 // Perfis de comprador. Cada um com a dor que reconhece e o que o Arcondo muda.
 export const audiences = [
@@ -331,7 +378,7 @@ export const plans = [
   {
     id: "essencial",
     name: "Essencial",
-    fit: "A base da portaria e dos moradores",
+    fit: "A base: encomendas e moradores",
     modules: "Nenhum módulo adicional incluído",
     items: ["Gestão de encomendas com retirada manual", "Moradores, unidades, veículos e pets", "Notificações por e-mail em 4 idiomas", "Dashboard e relatórios básicos"]
   },
@@ -388,7 +435,7 @@ export const teste = {
   dias: 14,
   etapas: [
     { title: "Pedido", text: "Você conta sobre o condomínio e nós respondemos por e-mail ou telefone. As vagas são limitadas, para acompanharmos cada teste de perto." },
-    { title: "Preparação", text: "Cadastramos o condomínio e os moradores, treinamos a portaria e marcamos a reunião de decisão com o síndico e o conselho." },
+    { title: "Preparação", text: "Cadastramos o condomínio e os moradores, treinamos quem recebe as encomendas e marcamos a reunião de decisão com o síndico e o conselho." },
     { title: "Uso de verdade", text: "A primeira encomenda registrada inicia os 14 dias. A nossa equipe acompanha o uso com você." },
     { title: "Decisão", text: "Na reunião, mostramos os números do teste. Se o condomínio quiser continuar, fazemos a proposta." }
   ],
@@ -408,6 +455,14 @@ export const teste = {
 };
 
 export const faq = [
+  {
+    q: "Meu prédio é pequeno e não tem porteiro. Serve?",
+    a: "Serve. O zelador ou um vizinho registra a encomenda pelo celular, e o próprio morador confirma a retirada no app. Você começa com poucos recursos e o valor segue a faixa de apartamentos."
+  },
+  {
+    q: "E para um condomínio grande, com várias torres?",
+    a: "Também. Blocos e torres são cadastrados separadamente, cada porteiro usa o próprio acesso e os módulos entram conforme o contrato. Acima de 500 apartamentos, a implantação é combinada sob consulta."
+  },
   {
     q: "Precisa instalar alguma coisa?",
     a: "Não. O Arcondo funciona no navegador do celular, tablet ou computador, e pode ser instalado como aplicativo na tela inicial. A portaria usa o equipamento que já tem, desde que tenha câmera."
