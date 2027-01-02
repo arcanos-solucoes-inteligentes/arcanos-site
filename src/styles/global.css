@@ -678,3 +678,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .devices--par .phone { width: min(41vw, 13.5rem); padding: .35rem; border-radius: 20px; }
   .devices--par .phone__screen { border-radius: 16px; }
 }
+
+/* Telas de 320 px: o logo cede espaço ao botão Menu. */
+@media (max-width: 340px) { .header .brand img, .brand img { max-width: 11.5rem; height: auto; } }
