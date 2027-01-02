@@ -37,6 +37,7 @@ export const productMedia = "video";
 export const navigation = [
   { label: "Funcionalidades", href: "/funcionalidades/" },
   { label: "Assistente IA", href: "/assistente-ia/" },
+  { label: "Análises", href: "/analises/" },
   { label: "Segurança e LGPD", href: "/seguranca/" },
   { label: "Planos", href: "/planos/" }
 ];
@@ -63,7 +64,8 @@ export const audiences = [
     points: [
       "Área da gestora para acompanhar a carteira",
       "Módulos ativados por condomínio, conforme o plano",
-      "Trilha de auditoria para prestar contas ao conselho"
+      "Trilha de auditoria para prestar contas ao conselho",
+      "Em liberação: Análises, que mostram quais prédios precisam de você no mês"
     ]
   },
   {
@@ -146,13 +148,70 @@ export const relatoriosQueExplicam = {
   nota: "A leitura escrita faz parte dos relatórios gerenciais e ampliados (planos Gestão e Inteligência)."
 };
 
+// Três degraus de dados: do registro à decisão. O terceiro é o módulo Análises (CONDO_ANALYSIS),
+// pronto no código e ainda não ativado em produção em 02/01/2027: por isso "em liberação" em todo lugar.
+// Quando for liberado, troque `situacao` e mova o item do catálogo de "em-breve" para "outros".
+export const degraus = {
+  titulo: "Comece pelo registro. Chegue à decisão quando fizer sentido.",
+  intro: "O que a equipe anota no dia a dia responde a três perguntas. O condomínio escolhe até onde quer ir.",
+  itens: [
+    { pergunta: "O que aconteceu?", texto: "Cada encomenda fica com data, hora e responsável, e os indicadores básicos já vêm prontos.", exemplo: "Recebida às 14h02. Retirada às 18h40.", plano: "Em todos os planos", href: "/funcionalidades/#base", link: "Ver o que vem em todos" },
+    { pergunta: "O que pede atenção?", texto: "O relatório escreve a leitura do período: onde estão os atrasos e o que melhorou.", exemplo: "De cada 10 encomendas, 9 saíram em até 24 horas.", plano: "Planos Gestão e Inteligência", href: "/funcionalidades/#relatorios", link: "Ver os relatórios" },
+    { pergunta: "O que vamos decidir?", texto: "As Análises comparam o mês com o costume do próprio prédio e sugerem responsável e prazo.", exemplo: "O caixa cobre 20 dias de despesas. O mínimo é 30.", plano: "Módulo premium, em liberação", href: "/analises/", link: "Conhecer as Análises" }
+  ],
+  fecho: "Nem todo prédio precisa do terceiro degrau. Se o registro já resolve o seu dia, comece por ele.",
+  nota: "Exemplos com dados fictícios."
+};
+
+// Página /analises/. Fonte: condominio-dados/docs/REGRAS.md (regras e limites) e as telas do módulo.
+export const analises = {
+  situacao: "Módulo premium, em liberação. Contratado à parte, conforme a proposta.",
+  // A região e o mínimo do caixa são os da tela; 6 e 12 meses são os da tabela "Quando existe conclusão".
+  perguntas: [
+    { titulo: "O dinheiro dá até quando?", texto: "O saldo vira dias de despesa, um número fácil de explicar ao conselho.", imagem: "caixa", largura: 483, altura: 541, alt: "Cartão do app: o caixa cobre 20 dias de despesas e o mínimo é 30. A linha mostra a queda em dezembro. O que fazer: levar ao conselho duas opções, rever a taxa ou adiar o que não é urgente." },
+    { titulo: "Quem ficou de resolver?", texto: "Cada aviso traz o motivo, um responsável e um prazo sugeridos. Você confirma ou muda.", imagem: "decisao", largura: 486, altura: 337, alt: "Cartão do app: cobrar o que está travando os chamados. Metade dos chamados resolvidos levou 14 dias ou mais, e o costume é de 4,2 a 6,6 dias. Responsável sugerido: administradora. Prazo: 7 dias." },
+    { titulo: "E quando está tudo bem?", texto: "A tela diz que não há nada a decidir. Mês calmo não precisa de alarme.", imagem: "mes-calmo", largura: 526, altura: 542, alt: "Resumo do app em um mês calmo: nada a decidir neste mês, e o caixa cobre 70 dias de despesas, no costume." }
+  ],
+  carteira: {
+    titulo: "Cuida de vários prédios? Comece pelo que precisa de você.",
+    texto: "Cada torre é um condomínio. Andar vermelho é um assunto que pede ação. Cada prédio é comparado com ele mesmo, nunca com o vizinho.",
+    itens: ["As ações com prazo mais curto, de todos os prédios", "Filtro para ver só quem precisa de ação", "Um toque abre os detalhes do prédio"],
+    alt: "Tela do app com oito prédios desenhados como torres. Seis têm andares vermelhos, os assuntos que precisam de ação. Em um não há nada a fazer, e outro ainda não tem base para comparar."
+  },
+  sim: [
+    "O conselho pergunta pelo caixa e a resposta demora",
+    "As decisões da reunião se perdem até a próxima",
+    "Você cuida de vários prédios e não sabe por onde começar"
+  ],
+  ainda: [
+    "O prédio está começando agora: a comparação precisa de pelo menos 6 meses completos de registro, e fica mais firme com 12",
+    "As contas do prédio não são lançadas no Arcondo: sem elas, a parte do dinheiro fica vazia",
+    "A sua dúvida é só sobre encomendas: os relatórios do plano já respondem"
+  ],
+  cuidados: [
+    { title: "A conta é aberta", text: "A aba Como calculamos explica cada número e diz de onde ele saiu." },
+    { title: "Só totais", text: "Nenhum morador, unidade ou porteiro aparece. Quantidades muito pequenas não são mostradas." },
+    { title: "Sem nota e sem ranking", text: "O costume é a faixa do próprio prédio nos meses anteriores. Não é meta nem média de outros condomínios." },
+    { title: "Mostra, não acusa", text: "A tela diz o que mudou e o que verificar. Ela não afirma a causa nem prevê o futuro." },
+    { title: "Avisa quando não sabe", text: "Com poucos meses ou poucos casos, o número aparece com o aviso de que ainda não dá para comparar." },
+    { title: "Quem decide é você", text: "O responsável e o prazo são sugestões. E um número pode variar por acaso: use como ponto de partida." }
+  ],
+  faq: [
+    { q: "Já posso usar?", a: "O módulo está em liberação e ainda não está ativo nos condomínios. Na demonstração, mostramos as telas com dados fictícios e combinamos com você quando faz sentido ativar." },
+    { q: "Vem em algum plano?", a: "Não. É um módulo premium, contratado à parte, e o valor sai na proposta. Os relatórios que já fazem parte dos planos continuam iguais." },
+    { q: "Preciso preencher planilhas?", a: "Não. A análise usa o que já é registrado no Arcondo: lançamentos do Financeiro, chamados, encomendas, reservas e comunicados. O que não é registrado não aparece." },
+    { q: "É inteligência artificial?", a: "As contas e as sugestões seguem regras fixas, que você pode ler na própria tela. Para perguntas sobre o regimento, existe o Marquinhos, que é outro recurso." },
+    { q: "Quem vê as Análises?", a: "Quem tem permissão para consultar o Financeiro, como o síndico. A portaria só entra se receber essa permissão." }
+  ]
+};
+
 // Catálogo de funcionalidades, organizado pela tabela comercial
 // ("Planos e módulos do aplicativo", nov/2026): o que vem em todos os planos, o que
 // depende do plano, os 6 módulos adicionais e o que existe no app mas ainda não está
 // na tabela. Regra de comunicação (docs/conteudo-do-site.md): nada em desenvolvimento
 // é anunciado como pronto, e o site não publica preços.
 /**
- * @typedef {{ name: string; text: string; tag?: string; note?: string; status?: string }} FeatureItem
+ * @typedef {{ name: string; text: string; tag?: string; note?: string; status?: string; href?: string }} FeatureItem
  * @typedef {{ id: string; title: string; summary: string; features: FeatureItem[] }} FeatureGroup
  */
 /** @type {FeatureGroup[]} */
@@ -212,9 +271,10 @@ export const featureGroups = [
   },
   {
     id: "em-breve",
-    title: "Em desenvolvimento",
-    summary: "Ainda não está disponível. Avisamos os clientes quando for liberado.",
+    title: "Em liberação e em desenvolvimento",
+    summary: "Ainda não estão ativos nos condomínios. Avisamos os clientes quando forem liberados.",
     features: [
+      { name: "Análises do Condomínio", text: "O mês do prédio comparado com o costume dele, com responsável e prazo sugeridos para cada decisão.", tag: "Em liberação", note: "Módulo premium, contratado à parte.", href: "/analises/" },
       { name: "Avisos por WhatsApp", text: "Alerta de encomenda e de atraso pelo WhatsApp.", status: "em-breve" }
     ]
   }

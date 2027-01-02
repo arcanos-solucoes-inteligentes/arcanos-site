@@ -6,8 +6,10 @@ import DevicesVideo from "../components/DevicesVideo.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssistenteShowcase from "../components/AssistenteShowcase.astro";
 import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
+import TelaPredios from "../components/TelaPredios.astro";
 import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
-import { productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
+import DegrausDeDados from "../components/DegrausDeDados.astro";
+import { analises, productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
 
 const video = productMedia === "video";
 const coreGroups = ["base", "plano", "adicionais"]
@@ -153,10 +155,27 @@ const coreGroups = ["base", "plano", "adicionais"]
     </div>
   </section>
 
-  <!-- 5. Relatórios que explicam -->
-  <section class="sec sec--branco">
+  <!-- 5. Do registro à decisão: os três degraus, o que já vem no plano e o que está em liberação -->
+  <section class="sec sec--branco" id="dados">
+    <div class="wrap">
+      <DegrausDeDados />
+    </div>
+  </section>
+  <section class="sec">
     <div class="wrap">
       <RelatoriosDestaque />
+    </div>
+  </section>
+  <section class="sec sec--branco">
+    <div class="wrap split">
+      <TelaPredios />
+      <div>
+        <p class="kicker">Análises, em liberação</p>
+        <h2 class="h2">Veja o que precisa de decisão neste mês.</h2>
+        <p class="lead muted" style="margin-top:1rem">O que mudou, o que segue normal e quem pode cuidar de cada assunto. Serve para um prédio só ou para a carteira inteira.</p>
+        <div class="center-cta"><a class="btn btn--linha" href="/analises/">Conhecer as Análises</a></div>
+        <p class="fnote fnote--lg">{analises.situacao}</p>
+      </div>
     </div>
   </section>
 

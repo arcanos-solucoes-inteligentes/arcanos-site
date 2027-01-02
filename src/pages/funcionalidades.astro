@@ -42,6 +42,7 @@ const video = productMedia === "video";
                 </h3>
                 <p>{f.text}</p>
                 {f.note && <p class="fnote">{f.note}</p>}
+                {f.href && <p class="fnote"><a class="link" href={f.href}>Conhecer as Análises</a></p>}
               </li>
             ))}
           </ul>

@@ -1,0 +1,33 @@
+---
+// Demonstração das Análises (1 min 56 s, legendas na imagem). Nada do vídeo é baixado antes do clique.
+// O nome do arquivo leva a versão: ao trocar o vídeo, crie -v2, assim ninguém vê o antigo do cache.
+const largo = "/videos/analises-largo-v1";
+const alto = "/videos/analises-alto-v1";
+---
+
+<div class="vplano vplano--analises">
+  <div class="vplano__tela" data-vplano data-largo={`${largo}.mp4`} data-alto={`${alto}.mp4`} data-altura-alto="1536" data-marca="analises" data-rotulo="Demonstração das Análises do Condomínio">
+    <a class="vplano__abrir" href={`${largo}.mp4`} data-vplano-abrir aria-label="Assistir à demonstração das Análises, cerca de 2 minutos, com música e legendas">
+      <picture>
+        <source media="(max-width: 700px)" srcset={`${alto}.jpg`} width="864" height="1536" />
+        <img src={`${largo}.jpg`} width="1600" height="900" alt="" />
+      </picture>
+      <span class="vplano__botao" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z" /></svg>
+        Assistir, 2 minutos
+      </span>
+    </a>
+  </div>
+  <details class="vplano__texto">
+    <summary>Ler o texto do vídeo</summary>
+    <p><b>Todos os prédios.</b> Helena cuida de onze prédios. Seis têm algo para decidir. As ações mais urgentes, de todos os prédios. Uma linha por prédio: vermelho precisa de ação. Três prédios com o caixa abaixo do mínimo.</p>
+    <p><b>O mês de um prédio.</b> No Residencial Ipê, o que decidir vem primeiro. O caixa caiu para 20 dias de despesa. Os consertos passaram de 5 para 14 dias. Áreas comuns: tudo no costume.</p>
+    <p><b>O motivo por trás do número.</b> Em Dinheiro, o mês em que saiu mais do que entrou, e a conta de água 35% acima do previsto. Em Manutenção, em que etapa os chamados param. Em Portaria, os horários de mais movimento.</p>
+    <p><b>Da conversa à decisão.</b> A mensagem pronta explica o caso para quem vai cuidar. Anote quem, até quando e quanto custa. No mês seguinte, confira se o número voltou. E qualquer pessoa pode ver como calculamos.</p>
+    <p class="muted">Helena e os prédios são fictícios.</p>
+  </details>
+</div>
+
+<script>
+  import "../scripts/video-plano.js";
+</script>

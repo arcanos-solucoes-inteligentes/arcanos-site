@@ -15,7 +15,10 @@ test("a marca do vídeo preserva a configuração e não se repete", () => {
 test("o e-mail só cita o vídeo para quem abriu", () => {
   const base = { para: "a@x.test", dados: {}, planoId: "", planoNome: "", pagina: null, botao: null };
   assert.ok(!montarEmail(base).body.includes("vídeo"));
-  assert.ok(montarEmail({ ...base, video: true }).body.includes("Abriu o vídeo do plano Personalizado: sim"));
+  assert.ok(montarEmail({ ...base, video: "1" }).body.includes("Abriu o vídeo do plano Personalizado: sim"));
+  const url = new URL(marcarVideo("/contato/?origem=analises", "analises"), "https://x.test").searchParams;
+  assert.ok(montarEmail({ ...base, botao: url.get("origem"), video: url.get("video") }).body.includes("Abriu o vídeo das Análises: sim"));
+  assert.ok(!montarEmail({ ...base, video: "inventado" }).body.includes("vídeo"));
 });
 
 test("o pedido de teste tem assunto próprio e mantém a etiqueta do filtro do Gmail", () => {
