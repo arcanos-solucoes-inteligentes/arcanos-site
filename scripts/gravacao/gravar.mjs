@@ -177,7 +177,7 @@ const cenas = {
     }
   },
   assistente_sindico: {
-    email: process.env.DEMO_SINDICA, vp: { width: 880, height: 640 }, dpr: 2, rota: "/assistente", chat: true,
+    email: process.env.DEMO_SINDICA, vp: { width: 880, height: 740 }, dpr: 2, rota: "/assistente", chat: true,
     cena: async (page) => {
       await sleep(1000);
       await tocar(page, page.getByText("O que está pendente?", { exact: true }).first());
