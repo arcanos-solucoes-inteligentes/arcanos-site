@@ -131,14 +131,12 @@ export const cuidadosEncomenda = {
 };
 
 // Destaque 2: relatórios que escrevem a leitura do período, não só os números.
-// O exemplo é o texto que o relatório gerou no DEMO (aba Encomendas, 90 dias).
+// A tela ao lado é a leitura que o relatório gerou no DEMO (aba Encomendas, 90 dias).
 // A análise fica nos Relatórios Avançados (REPORTS_ADVANCED), que associamos aos
 // níveis "gerenciais" e "ampliados" da tabela comercial.
 export const relatoriosQueExplicam = {
   titulo: "Relatórios que explicam o que está acontecendo.",
   texto: "Além dos números, o relatório escreve a leitura do período: onde estão os atrasos, o que melhorou e o que pede atenção. O síndico chega na reunião com a conclusão, não só com a planilha.",
-  exemplo: "75% dos atrasos estão em poucas unidades. Uma abordagem direcionada a essas unidades resolve a maior parte do problema.",
-  exemploFonte: "Leitura gerada pelo relatório de encomendas, no condomínio de demonstração",
   itens: [
     "Leitura escrita do período, com o que pede atenção",
     "Nível de serviço: quantas encomendas saem em até 24 horas",

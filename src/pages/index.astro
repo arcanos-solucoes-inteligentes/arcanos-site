@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroArt from "../components/HeroArt.astro";
 import Devices from "../components/Devices.astro";
-import DevicesVideo from "../components/DevicesVideo.astro";
+import DevicesTelas from "../components/DevicesTelas.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssistenteShowcase from "../components/AssistenteShowcase.astro";
 import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
@@ -112,7 +112,7 @@ const coreGroups = ["base", "plano", "adicionais"]
               <li>Retirada pelo QR Code da portaria, confirmada pelo porteiro</li>
               <li>Retirada por terceiros com autorização do morador</li>
             </ul>
-            <p class="video-note">Gravado no condomínio de demonstração, com dados fictícios.</p>
+            <p class="video-note">Telas do condomínio de demonstração, com dados fictícios e nomes cobertos.</p>
           </div>
         ) : (
           <div class="showcase__copy">
@@ -128,7 +128,7 @@ const coreGroups = ["base", "plano", "adicionais"]
             </ul>
           </div>
         )}
-        {video ? <DevicesVideo /> : <Devices />}
+        {video ? <DevicesTelas /> : <Devices />}
       </div>
       <CuidadosEncomenda />
     </div>

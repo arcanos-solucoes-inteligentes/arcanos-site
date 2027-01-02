@@ -277,6 +277,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pvideo { display: block; width: 100%; height: auto; background: #0f3b3a; }
 .phone__screen--video { min-height: 0; aspect-ratio: 540 / 1168; background: #0f3b3a; }
 .phone__screen--video .pvideo { height: 100%; object-fit: cover; }
+.phone__screen--tela { min-height: 0; aspect-ratio: 540 / 1168; display: grid; align-items: center; background: #f6f7f7; }
+.phone__screen--tela img, .panel > img { width: 100%; height: auto; }
 .video-note { margin-top: 1.25rem; font-size: .88rem; color: var(--nevoa-escuro); }
 
 /* ---------- Vídeo do Personalizado ---------- */
@@ -358,9 +360,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .on-dark .cuidados__nota, .sec--noite .cuidados__nota { color: var(--ouro-claro); }
 .split--cuidados .cuidados { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.75rem; }
 .rel { align-items: center; }
-.rel__exemplo { margin: 1.75rem 0 1.25rem; padding: 1rem 1.2rem; background: #fff8e9; border-left: 4px solid var(--ouro); border-radius: 0 10px 10px 0; }
-.rel__exemplo blockquote { margin: 0; font: 600 1.08rem/1.45 var(--f-display); color: var(--tinta); }
-.rel__exemplo figcaption { margin-top: .5rem; font-size: .85rem; color: var(--nevoa); }
 @media (max-width: 960px) { .cuidados { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .cuidados, .split--cuidados .cuidados { grid-template-columns: 1fr; } }
 

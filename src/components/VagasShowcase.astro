@@ -1,5 +1,4 @@
 ---
-import ProductVideo from "./ProductVideo.astro";
 import { productMedia } from "../data/site.js";
 const video = productMedia === "video";
 const vagas = ["S1-01","S1-02","S1-03","S1-04","S1-05","S1-06","S1-07","S1-08","S1-09","S1-10","S1-11","S1-12"];
@@ -22,7 +21,7 @@ const vagas = ["S1-01","S1-02","S1-03","S1-04","S1-05","S1-06","S1-07","S1-08","
   {video ? (
     <div class="panel">
       <div class="panel__top" aria-hidden="true"><span></span><span></span><span></span><em>Arcondo · Mapa da garagem</em></div>
-      <ProductVideo name="vagas" width="1440" height="900" label="Mapa da garagem no Arcondo: busca pela vaga S1-08, destacada no mapa como atribuída ao apartamento 101." />
+      <img src="/images/telas/mapa-garagem.webp" width="984" height="552" loading="lazy" alt="Mapa da garagem no Arcondo: 20 vagas em duas fileiras, com cores para livre, atribuída, em manutenção e visitante na vaga." />
     </div>
   ) : (
     <div class="panel" role="img" aria-label="Mapa da garagem desenhado: uma fileira de vagas com a S1-08 destacada.">

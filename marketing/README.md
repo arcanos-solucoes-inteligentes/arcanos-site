@@ -10,7 +10,7 @@ segurança e LGPD → origem (TEG) → implantação → planos → demonstraç�
 - **Texto:** os slides têm texto de venda escrito para eles em `gerar.mjs`. Planos, etapas de implantação e
   e-mail de contato vêm de `../src/data/site.js`; se mudarem no site, rode de novo.
 - **Imagens:** `img/` traz quadros dos vídeos do condomínio DEMO (dados fictícios) e a fachada do hero.
-  Para trocar um quadro, extraia outro do vídeo em `../public/videos/` com ffmpeg.
+  As telas novas do site ficam em `../public/images/telas/`.
 - **Gerar:**
   ```bash
   npm install && npx playwright install chromium   # uma vez
