@@ -11,7 +11,7 @@ export const company = {
   description:
     "Arcondo organiza encomendas, visitantes, reservas e comunicados do condomínio, do prédio pequeno sem porteiro ao de várias torres com portaria 24 horas.",
   brandLogo: "/images/brand/arcanos-logo-horizontal.png",
-  ogImage: "/images/hero/og-arcanos.svg",
+  ogImage: "/images/hero/og-arcondo-v1.png",
   brandQuote: "Tecnologia só faz sentido quando aproxima pessoas."
 };
 
