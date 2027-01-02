@@ -5,7 +5,7 @@ import CtaBand from "../components/CtaBand.astro";
 import VagasShowcase from "../components/VagasShowcase.astro";
 import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
 import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
-import DevicesVideo from "../components/DevicesVideo.astro";
+import DevicesTelas from "../components/DevicesTelas.astro";
 import Devices from "../components/Devices.astro";
 import { featureGroups, productMedia } from "../data/site.js";
 const video = productMedia === "video";
@@ -42,6 +42,7 @@ const video = productMedia === "video";
                 </h3>
                 <p>{f.text}</p>
                 {f.note && <p class="fnote">{f.note}</p>}
+                {f.href && <p class="fnote"><a class="link" href={f.href}>Conhecer as Análises</a></p>}
               </li>
             ))}
           </ul>
@@ -53,7 +54,7 @@ const video = productMedia === "video";
   <section class="sec sec--branco" id="cuidados-encomenda">
     <div class="wrap split split--cuidados">
       <CuidadosEncomenda cabecalho />
-      {video ? <DevicesVideo /> : <Devices />}
+      {video ? <DevicesTelas /> : <Devices />}
     </div>
   </section>
 

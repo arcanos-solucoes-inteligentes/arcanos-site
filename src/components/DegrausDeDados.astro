@@ -1,0 +1,22 @@
+---
+// Do registro à decisão. Os degraus sobem no computador e viram lista no celular.
+import { degraus as d } from "../data/site.js";
+---
+
+<div class="sec-head">
+  <p class="kicker">Dados do condomínio</p>
+  <h2 class="h2">{d.titulo}</h2>
+  <p class="lead muted">{d.intro}</p>
+</div>
+<ol class="degraus" role="list">
+  {d.itens.map((i) => (
+    <li>
+      <h3>{i.pergunta}</h3>
+      <p>{i.texto}</p>
+      <p class="degraus__ex">{i.exemplo}</p>
+      <p class="degraus__plano">{i.plano}</p>
+      <a class="link" href={i.href}>{i.link}</a>
+    </li>
+  ))}
+</ol>
+<p class="degraus__fecho">{d.fecho} <span class="muted">{d.nota}</span></p>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+import CtaBand from "../components/CtaBand.astro";
+import VideoAnalises from "../components/VideoAnalises.astro";
+import TelaPredios from "../components/TelaPredios.astro";
+import { analises as a } from "../data/site.js";
+---
+
+<BaseLayout
+  path="/analises/"
+  title="Análises do Condomínio | Arcondo"
+  description="O mês do prédio comparado com o costume dele: caixa, manutenção, portaria, áreas comuns e comunicados, com responsável e prazo sugeridos. Módulo premium em liberação."
+>
+  <PageHead
+    kicker="Análises do Condomínio, em liberação"
+    title="O mês do prédio, pronto para a reunião."
+    lead="As Análises comparam cada mês com o costume do próprio prédio e mostram o que merece uma decisão, com responsável e prazo sugeridos."
+  />
+
+  <section class="sec">
+    <div class="wrap">
+      <VideoAnalises />
+      <div class="sec-head">
+        <h2 class="h2">Três perguntas que aparecem em toda reunião.</h2>
+      </div>
+      <div class="perguntas">
+        {a.perguntas.map((p) => (
+          <div>
+            <h3 class="h3">{p.titulo}</h3>
+            <p class="muted">{p.texto}</p>
+            <figure class="tela"><img src={`/images/analises/${p.imagem}.webp`} width={p.largura} height={p.altura} loading="lazy" alt={p.alt} /></figure>
+          </div>
+        ))}
+      </div>
+      <p class="muted mt-2">Telas do aplicativo, com dados fictícios.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Para administradoras e síndicos profissionais</p>
+        <h2 class="h2">{a.carteira.titulo}</h2>
+        <p class="lead muted" style="margin-top:1rem">{a.carteira.texto}</p>
+        <ul class="checks mt-2">{a.carteira.itens.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <TelaPredios />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">O seu prédio precisa disso agora?</h2>
+        <p class="lead muted">Talvez não. O Arcondo funciona inteiro sem as Análises.</p>
+      </div>
+      <div class="split split--topo">
+        <div><h3 class="h3">Faz sentido se</h3><ul class="checks">{a.sim.map((i) => <li>{i}</li>)}</ul></div>
+        <div><h3 class="h3">Pode esperar se</h3><ul class="checks checks--espera">{a.ainda.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+      <div class="center-cta">
+        <a class="btn btn--ouro" href="/contato/?origem=analises">Ver em uma demonstração</a>
+        <a class="btn btn--linha" href="/planos/">Começar por um plano</a>
+      </div>
+      <p class="fnote fnote--lg">{a.situacao}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--noite on-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">Número que vai para a reunião precisa se explicar.</h2>
+      </div>
+      <div class="trust">{a.cuidados.map((t) => (<div><h3>{t.title}</h3><p>{t.text}</p></div>))}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">Dúvidas sobre as Análises</h2></div>
+      <div class="faq">{a.faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}</div>
+    </div>
+  </section>
+
+  <CtaBand title="Veja as Análises com um prédio de exemplo." text="Em 30 minutos, mostramos do registro da encomenda à decisão do conselho. Você diz até onde o seu condomínio quer ir." />
+</BaseLayout>

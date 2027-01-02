@@ -2,12 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroArt from "../components/HeroArt.astro";
 import Devices from "../components/Devices.astro";
-import DevicesVideo from "../components/DevicesVideo.astro";
+import DevicesTelas from "../components/DevicesTelas.astro";
+import Tamanhos from "../components/Tamanhos.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssistenteShowcase from "../components/AssistenteShowcase.astro";
 import CuidadosEncomenda from "../components/CuidadosEncomenda.astro";
+import TelaPredios from "../components/TelaPredios.astro";
 import RelatoriosDestaque from "../components/RelatoriosDestaque.astro";
-import { productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
+import DegrausDeDados from "../components/DegrausDeDados.astro";
+import { analises, productMedia, audiences, packageJourney, featureGroups, trustPoints, faq } from "../data/site.js";
 
 const video = productMedia === "video";
 const coreGroups = ["base", "plano", "adicionais"]
@@ -22,9 +25,9 @@ const coreGroups = ["base", "plano", "adicionais"]
       <div>
         <h1 class="display">O condomínio em ordem, do portão ao apartamento.</h1>
         <p class="lead">
-          Arcondo é a plataforma da Arcanos para síndicos, administradoras e portarias.
-          Encomendas, visitantes, reservas e comunicados num só lugar, com o Marquinhos, um assistente
-          de IA que responde pelo regimento e faz o que cada um pode fazer.
+          Arcondo é o aplicativo de gestão de condomínios da Arcanos. Serve ao prédio pequeno, sem porteiro,
+          e ao condomínio de várias torres com portaria 24 horas. Encomendas, visitantes, reservas e
+          comunicados num só lugar, com a ajuda do Marquinhos, o assistente de IA.
         </p>
         <div class="hero__ctas">
           <a class="btn btn--ouro" href="/contato/?origem=inicio">Agendar demonstração</a>
@@ -36,11 +39,18 @@ const coreGroups = ["base", "plano", "adicionais"]
     </div>
     <div class="hero__strip">
       <ul class="wrap">
-        <li><strong>Assistente de IA</strong>Responde pelo regimento e faz pelo chat.</li>
+        <li><strong>Com ou sem porteiro</strong>O registro se adapta a quem recebe.</li>
         <li><strong>Módulos por contrato</strong>Ligue só o que o condomínio usa.</li>
         <li><strong>Dados isolados</strong>Cada condomínio separado, com LGPD aplicada.</li>
         <li><strong>Em operação real</strong>Nasceu numa portaria em São Paulo.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Do tamanho do prédio: sem porteiro, em parte do dia e 24 horas -->
+  <section class="sec sec--branco" id="tamanho">
+    <div class="wrap">
+      <Tamanhos />
     </div>
   </section>
 
@@ -110,7 +120,7 @@ const coreGroups = ["base", "plano", "adicionais"]
               <li>Retirada pelo QR Code da portaria, confirmada pelo porteiro</li>
               <li>Retirada por terceiros com autorização do morador</li>
             </ul>
-            <p class="video-note">Gravado no condomínio de demonstração, com dados fictícios.</p>
+            <p class="video-note">Telas do condomínio de demonstração, com dados fictícios e nomes cobertos.</p>
           </div>
         ) : (
           <div class="showcase__copy">
@@ -126,7 +136,7 @@ const coreGroups = ["base", "plano", "adicionais"]
             </ul>
           </div>
         )}
-        {video ? <DevicesVideo /> : <Devices />}
+        {video ? <DevicesTelas /> : <Devices />}
       </div>
       <CuidadosEncomenda />
     </div>
@@ -153,10 +163,27 @@ const coreGroups = ["base", "plano", "adicionais"]
     </div>
   </section>
 
-  <!-- 5. Relatórios que explicam -->
-  <section class="sec sec--branco">
+  <!-- 5. Do registro à decisão: os três degraus, o que já vem no plano e o que está em liberação -->
+  <section class="sec sec--branco" id="dados">
+    <div class="wrap">
+      <DegrausDeDados />
+    </div>
+  </section>
+  <section class="sec">
     <div class="wrap">
       <RelatoriosDestaque />
+    </div>
+  </section>
+  <section class="sec sec--branco">
+    <div class="wrap split">
+      <TelaPredios />
+      <div>
+        <p class="kicker">Análises, em liberação</p>
+        <h2 class="h2">Veja o que precisa de decisão neste mês.</h2>
+        <p class="lead muted" style="margin-top:1rem">O que mudou, o que segue normal e quem pode cuidar de cada assunto. Serve para um prédio só ou para a carteira inteira.</p>
+        <div class="center-cta"><a class="btn btn--linha" href="/analises/">Conhecer as Análises</a></div>
+        <p class="fnote fnote--lg">{analises.situacao}</p>
+      </div>
     </div>
   </section>
 

@@ -9,9 +9,9 @@ export const company = {
   contactEmail: "contato@arcanossolucoes.com",
   title: "Arcondo by Arcanos | Gestão de condomínios: portaria, encomendas e moradores",
   description:
-    "Arcondo é a plataforma da Arcanos que organiza portaria, encomendas, visitantes, reservas e comunicados do condomínio, com rastro de cada ação e conformidade com a LGPD.",
+    "Arcondo organiza encomendas, visitantes, reservas e comunicados do condomínio, do prédio pequeno sem porteiro ao de várias torres com portaria 24 horas.",
   brandLogo: "/images/brand/arcanos-logo-horizontal.png",
-  ogImage: "/images/hero/og-arcanos.svg",
+  ogImage: "/images/hero/og-arcondo-v1.png",
   brandQuote: "Tecnologia só faz sentido quando aproxima pessoas."
 };
 
@@ -37,9 +37,57 @@ export const productMedia = "video";
 export const navigation = [
   { label: "Funcionalidades", href: "/funcionalidades/" },
   { label: "Assistente IA", href: "/assistente-ia/" },
+  { label: "Análises", href: "/analises/" },
   { label: "Segurança e LGPD", href: "/seguranca/" },
   { label: "Planos", href: "/planos/" }
 ];
+
+// Três jeitos de operar, do menor ao maior. São os modos de operação do produto (SELF_MANAGED,
+// HYBRID_SCHEDULED e FULL_CONCIERGE), definidos por condomínio na implantação.
+// `torres`: [posição, andares, janelas por andar] do desenho de cada perfil.
+export const tamanhos = {
+  titulo: "Do prédio sem porteiro ao condomínio de várias torres.",
+  intro: "O aplicativo é o mesmo. O que muda é quem recebe as encomendas e quantos módulos fazem sentido.",
+  perfis: [
+    {
+      nome: "Prédio pequeno, sem porteiro",
+      torres: [[2, 3, 3]],
+      dor: "A encomenda fica no hall, e o síndico resolve tudo pelo WhatsApp.",
+      pontos: ["Zelador ou vizinho registra a encomenda, e o morador confirma no app", "Comunicados e cadastro dos moradores fora do grupo de mensagens", "Painel do síndico mais enxuto"],
+      comeco: "plano Essencial, ou um Personalizado só com o que vai usar.",
+      origem: "sem-porteiro",
+      link: "Falar sobre um prédio sem porteiro"
+    },
+    {
+      nome: "Zelador ou porteiro em parte do dia",
+      torres: [[2, 6, 4]],
+      dor: "Às 17h o turno acaba, mas as entregas continuam.",
+      pontos: ["No turno, a entrega é feita por quem está na portaria", "Fora do turno, o morador pega a encomenda e confirma no app", "Cada passagem fica registrada, com data e hora"],
+      comeco: "plano Essencial ou Gestão, com reservas se houver área comum.",
+      origem: "turno",
+      link: "Falar sobre portaria em horário"
+    },
+    {
+      nome: "Portaria 24 horas",
+      torres: [[2, 8, 4], [71, 7, 3], [127, 8, 5]],
+      dor: "Uma ou várias torres, muito volume e pouca visão do conjunto.",
+      pontos: ["Leitura da etiqueta pela câmera e retirada com QR Code", "Visitantes, reservas, vagas e outros módulos, conforme o contrato", "Relatórios gerenciais e o Marquinhos, conforme o plano"],
+      comeco: "plano Gestão ou Inteligência. Os módulos podem entrar aos poucos.",
+      origem: "portaria-24h",
+      link: "Falar sobre portaria 24 horas"
+    }
+  ],
+  nota: "O modo de operação é definido na implantação. Disponibilidade conforme a proposta.",
+  semPorteiro: {
+    titulo: "Sem porteiro, a encomenda também tem registro.",
+    passos: [
+      { titulo: "Alguém recebe.", texto: "O zelador ou um vizinho escolhe o apartamento e diz onde a encomenda ficou. Não aparece nenhum dado do morador." },
+      { titulo: "O morador é avisado.", texto: "No app, ele vê onde ela está. Se ficou no armário, vê também a senha." },
+      { titulo: "Ele pega e confirma.", texto: "Dois toques, e a retirada fica registrada com data e hora." }
+    ],
+    nota: "Correspondência judicial continua sendo entregue em mãos. O armário não faz parte do Arcondo. Gravado com dados fictícios."
+  }
+};
 
 // Perfis de comprador. Cada um com a dor que reconhece e o que o Arcondo muda.
 export const audiences = [
@@ -63,7 +111,8 @@ export const audiences = [
     points: [
       "Área da gestora para acompanhar a carteira",
       "Módulos ativados por condomínio, conforme o plano",
-      "Trilha de auditoria para prestar contas ao conselho"
+      "Trilha de auditoria para prestar contas ao conselho",
+      "Em liberação: Análises, que mostram quais prédios precisam de você no mês"
     ]
   },
   {
@@ -129,14 +178,12 @@ export const cuidadosEncomenda = {
 };
 
 // Destaque 2: relatórios que escrevem a leitura do período, não só os números.
-// O exemplo é o texto que o relatório gerou no DEMO (aba Encomendas, 90 dias).
+// A tela ao lado é a leitura que o relatório gerou no DEMO (aba Encomendas, 90 dias).
 // A análise fica nos Relatórios Avançados (REPORTS_ADVANCED), que associamos aos
 // níveis "gerenciais" e "ampliados" da tabela comercial.
 export const relatoriosQueExplicam = {
   titulo: "Relatórios que explicam o que está acontecendo.",
   texto: "Além dos números, o relatório escreve a leitura do período: onde estão os atrasos, o que melhorou e o que pede atenção. O síndico chega na reunião com a conclusão, não só com a planilha.",
-  exemplo: "75% dos atrasos estão em poucas unidades. Uma abordagem direcionada a essas unidades resolve a maior parte do problema.",
-  exemploFonte: "Leitura gerada pelo relatório de encomendas, no condomínio de demonstração",
   itens: [
     "Leitura escrita do período, com o que pede atenção",
     "Nível de serviço: quantas encomendas saem em até 24 horas",
@@ -146,13 +193,70 @@ export const relatoriosQueExplicam = {
   nota: "A leitura escrita faz parte dos relatórios gerenciais e ampliados (planos Gestão e Inteligência)."
 };
 
+// Três degraus de dados: do registro à decisão. O terceiro é o módulo Análises (CONDO_ANALYSIS),
+// pronto no código e ainda não ativado em produção em 02/01/2027: por isso "em liberação" em todo lugar.
+// Quando for liberado, troque `situacao` e mova o item do catálogo de "em-breve" para "outros".
+export const degraus = {
+  titulo: "Comece pelo registro. Chegue à decisão quando fizer sentido.",
+  intro: "O que a equipe anota no dia a dia responde a três perguntas. O condomínio escolhe até onde quer ir.",
+  itens: [
+    { pergunta: "O que aconteceu?", texto: "Cada encomenda fica com data, hora e responsável, e os indicadores básicos já vêm prontos.", exemplo: "Recebida às 14h02. Retirada às 18h40.", plano: "Em todos os planos", href: "/funcionalidades/#base", link: "Ver o que vem em todos" },
+    { pergunta: "O que pede atenção?", texto: "O relatório escreve a leitura do período: onde estão os atrasos e o que melhorou.", exemplo: "De cada 10 encomendas, 9 saíram em até 24 horas.", plano: "Planos Gestão e Inteligência", href: "/funcionalidades/#relatorios", link: "Ver os relatórios" },
+    { pergunta: "O que vamos decidir?", texto: "As Análises comparam o mês com o costume do próprio prédio e sugerem responsável e prazo.", exemplo: "O caixa cobre 20 dias de despesas. O mínimo é 30.", plano: "Módulo premium, em liberação", href: "/analises/", link: "Conhecer as Análises" }
+  ],
+  fecho: "Nem todo prédio precisa do terceiro degrau. Se o registro já resolve o seu dia, comece por ele.",
+  nota: "Exemplos com dados fictícios."
+};
+
+// Página /analises/. Fonte: condominio-dados/docs/REGRAS.md (regras e limites) e as telas do módulo.
+export const analises = {
+  situacao: "Módulo premium, em liberação. Contratado à parte, conforme a proposta.",
+  // A região e o mínimo do caixa são os da tela; 6 e 12 meses são os da tabela "Quando existe conclusão".
+  perguntas: [
+    { titulo: "O dinheiro dá até quando?", texto: "O saldo vira dias de despesa, um número fácil de explicar ao conselho.", imagem: "caixa", largura: 483, altura: 541, alt: "Cartão do app: o caixa cobre 20 dias de despesas e o mínimo é 30. A linha mostra a queda em dezembro. O que fazer: levar ao conselho duas opções, rever a taxa ou adiar o que não é urgente." },
+    { titulo: "Quem ficou de resolver?", texto: "Cada aviso traz o motivo, um responsável e um prazo sugeridos. Você confirma ou muda.", imagem: "decisao", largura: 486, altura: 337, alt: "Cartão do app: cobrar o que está travando os chamados. Metade dos chamados resolvidos levou 14 dias ou mais, e o costume é de 4,2 a 6,6 dias. Responsável sugerido: administradora. Prazo: 7 dias." },
+    { titulo: "E quando está tudo bem?", texto: "A tela diz que não há nada a decidir. Mês calmo não precisa de alarme.", imagem: "mes-calmo", largura: 526, altura: 542, alt: "Resumo do app em um mês calmo: nada a decidir neste mês, e o caixa cobre 70 dias de despesas, no costume." }
+  ],
+  carteira: {
+    titulo: "Cuida de vários prédios? Comece pelo que precisa de você.",
+    texto: "Cada torre é um condomínio. Andar vermelho é um assunto que pede ação. Cada prédio é comparado com ele mesmo, nunca com o vizinho.",
+    itens: ["As ações com prazo mais curto, de todos os prédios", "Filtro para ver só quem precisa de ação", "Um toque abre os detalhes do prédio"],
+    alt: "Tela do app com oito prédios desenhados como torres. Seis têm andares vermelhos, os assuntos que precisam de ação. Em um não há nada a fazer, e outro ainda não tem base para comparar."
+  },
+  sim: [
+    "O conselho pergunta pelo caixa e a resposta demora",
+    "As decisões da reunião se perdem até a próxima",
+    "Você cuida de vários prédios e não sabe por onde começar"
+  ],
+  ainda: [
+    "O prédio está começando agora: a comparação precisa de pelo menos 6 meses completos de registro, e fica mais firme com 12",
+    "As contas do prédio não são lançadas no Arcondo: sem elas, a parte do dinheiro fica vazia",
+    "A sua dúvida é só sobre encomendas: os relatórios do plano já respondem"
+  ],
+  cuidados: [
+    { title: "A conta é aberta", text: "A aba Como calculamos explica cada número e diz de onde ele saiu." },
+    { title: "Só totais", text: "Nenhum morador, unidade ou porteiro aparece. Quantidades muito pequenas não são mostradas." },
+    { title: "Sem nota e sem ranking", text: "O costume é a faixa do próprio prédio nos meses anteriores. Não é meta nem média de outros condomínios." },
+    { title: "Mostra, não acusa", text: "A tela diz o que mudou e o que verificar. Ela não afirma a causa nem prevê o futuro." },
+    { title: "Avisa quando não sabe", text: "Com poucos meses ou poucos casos, o número aparece com o aviso de que ainda não dá para comparar." },
+    { title: "Quem decide é você", text: "O responsável e o prazo são sugestões. E um número pode variar por acaso: use como ponto de partida." }
+  ],
+  faq: [
+    { q: "Já posso usar?", a: "O módulo está em liberação e ainda não está ativo nos condomínios. Na demonstração, mostramos as telas com dados fictícios e combinamos com você quando faz sentido ativar." },
+    { q: "Vem em algum plano?", a: "Não. É um módulo premium, contratado à parte, e o valor sai na proposta. Os relatórios que já fazem parte dos planos continuam iguais." },
+    { q: "Preciso preencher planilhas?", a: "Não. A análise usa o que já é registrado no Arcondo: lançamentos do Financeiro, chamados, encomendas, reservas e comunicados. O que não é registrado não aparece." },
+    { q: "É inteligência artificial?", a: "As contas e as sugestões seguem regras fixas, que você pode ler na própria tela. Para perguntas sobre o regimento, existe o Marquinhos, que é outro recurso." },
+    { q: "Quem vê as Análises?", a: "Quem tem permissão para consultar o Financeiro, como o síndico. A portaria só entra se receber essa permissão." }
+  ]
+};
+
 // Catálogo de funcionalidades, organizado pela tabela comercial
 // ("Planos e módulos do aplicativo", nov/2026): o que vem em todos os planos, o que
 // depende do plano, os 6 módulos adicionais e o que existe no app mas ainda não está
 // na tabela. Regra de comunicação (docs/conteudo-do-site.md): nada em desenvolvimento
 // é anunciado como pronto, e o site não publica preços.
 /**
- * @typedef {{ name: string; text: string; tag?: string; note?: string; status?: string }} FeatureItem
+ * @typedef {{ name: string; text: string; tag?: string; note?: string; status?: string; href?: string }} FeatureItem
  * @typedef {{ id: string; title: string; summary: string; features: FeatureItem[] }} FeatureGroup
  */
 /** @type {FeatureGroup[]} */
@@ -212,9 +316,10 @@ export const featureGroups = [
   },
   {
     id: "em-breve",
-    title: "Em desenvolvimento",
-    summary: "Ainda não está disponível. Avisamos os clientes quando for liberado.",
+    title: "Em liberação e em desenvolvimento",
+    summary: "Ainda não estão ativos nos condomínios. Avisamos os clientes quando forem liberados.",
     features: [
+      { name: "Análises do Condomínio", text: "O mês do prédio comparado com o costume dele, com responsável e prazo sugeridos para cada decisão.", tag: "Em liberação", note: "Módulo premium, contratado à parte.", href: "/analises/" },
       { name: "Avisos por WhatsApp", text: "Alerta de encomenda e de atraso pelo WhatsApp.", status: "em-breve" }
     ]
   }
@@ -273,7 +378,7 @@ export const plans = [
   {
     id: "essencial",
     name: "Essencial",
-    fit: "A base da portaria e dos moradores",
+    fit: "A base: encomendas e moradores",
     modules: "Nenhum módulo adicional incluído",
     items: ["Gestão de encomendas com retirada manual", "Moradores, unidades, veículos e pets", "Notificações por e-mail em 4 idiomas", "Dashboard e relatórios básicos"]
   },
@@ -330,7 +435,7 @@ export const teste = {
   dias: 14,
   etapas: [
     { title: "Pedido", text: "Você conta sobre o condomínio e nós respondemos por e-mail ou telefone. As vagas são limitadas, para acompanharmos cada teste de perto." },
-    { title: "Preparação", text: "Cadastramos o condomínio e os moradores, treinamos a portaria e marcamos a reunião de decisão com o síndico e o conselho." },
+    { title: "Preparação", text: "Cadastramos o condomínio e os moradores, treinamos quem recebe as encomendas e marcamos a reunião de decisão com o síndico e o conselho." },
     { title: "Uso de verdade", text: "A primeira encomenda registrada inicia os 14 dias. A nossa equipe acompanha o uso com você." },
     { title: "Decisão", text: "Na reunião, mostramos os números do teste. Se o condomínio quiser continuar, fazemos a proposta." }
   ],
@@ -350,6 +455,14 @@ export const teste = {
 };
 
 export const faq = [
+  {
+    q: "Meu prédio é pequeno e não tem porteiro. Serve?",
+    a: "Serve. O zelador ou um vizinho registra a encomenda pelo celular, e o próprio morador confirma a retirada no app. Você começa com poucos recursos e o valor segue a faixa de apartamentos."
+  },
+  {
+    q: "E para um condomínio grande, com várias torres?",
+    a: "Também. Blocos e torres são cadastrados separadamente, cada porteiro usa o próprio acesso e os módulos entram conforme o contrato. Acima de 500 apartamentos, a implantação é combinada sob consulta."
+  },
   {
     q: "Precisa instalar alguma coisa?",
     a: "Não. O Arcondo funciona no navegador do celular, tablet ou computador, e pode ser instalado como aplicativo na tela inicial. A portaria usa o equipamento que já tem, desde que tenha câmera."

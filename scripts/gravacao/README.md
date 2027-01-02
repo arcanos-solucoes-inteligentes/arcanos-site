@@ -6,12 +6,15 @@ em produção: lá aparecem nomes, unidades e fotos de moradores reais.
 
 | Cena | Conta | Tela | Tamanho |
 |---|---|---|---|
-| `portaria` | porteiro do DEMO | `/porteiro` (retirada urgente) | celular 390×844 @2x |
-| `morador` | morador A-101 do DEMO | `/morador` (encomendas + detalhe) | celular 390×844 @2x |
-| `sindico` | síndica do DEMO | `/admin/relatorios` → Encomendas, 90 dias | 1280×800 @2x |
+| `sem-porteiro-registro-v1` e `sem-porteiro-retirada-v1` | colaborador e moradora do Residencial Vila das Flores (fictício) | trechos da gravação do vídeo 02 de pequenos condomínios | celular 390×844 |
 | `assistente_morador` | morador A-101 | `/assistente`: pergunta do regimento + reserva pelo chat | celular 390×844 @2x |
 | `assistente_sindico` | síndica | `/assistente`: pendências + resumo do mês | 880×640 @2x |
-| `vagas` | síndica | `/admin/vagas` → Mapa, busca da S1-08 | 1280×800 @2x |
+
+As cenas antigas `portaria`, `morador`, `sindico` e `vagas` saíram do site em 02/01/2027: mostravam encomendas
+paradas há semanas, o nome antigo do assistente e um mapa pequeno. No lugar entraram telas paradas em
+`public/images/telas/`. O roteiro continua em `gravar.mjs`, caso alguém queira regravar.
+
+Ao trocar um vídeo, use um nome novo (`-v2`), porque o navegador guarda o arquivo antigo.
 
 ## Como regravar
 

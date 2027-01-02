@@ -1,6 +1,6 @@
 ---
-// Destaque "relatórios que explicam": texto, a leitura que o relatório gerou no DEMO e o painel.
-import PanelVideo from "./PanelVideo.astro";
+// Destaque "relatórios que explicam": texto e a tela com a leitura que o relatório gerou no DEMO.
+import PanelTela from "./PanelTela.astro";
 import AdminPanel from "./AdminPanel.astro";
 import { productMedia, relatoriosQueExplicam as r } from "../data/site.js";
 const video = productMedia === "video";
@@ -11,12 +11,8 @@ const video = productMedia === "video";
     <p class="kicker">Para o síndico</p>
     <h2 class="h2">{r.titulo}</h2>
     <p class="lead muted" style="margin-top:1rem">{r.texto}</p>
-    <figure class="rel__exemplo">
-      <blockquote>{r.exemplo}</blockquote>
-      <figcaption>{r.exemploFonte}</figcaption>
-    </figure>
-    <ul class="checks">{r.itens.map((i) => <li>{i}</li>)}</ul>
+    <ul class="checks mt-2">{r.itens.map((i) => <li>{i}</li>)}</ul>
     <p class="fnote fnote--lg">{r.nota}</p>
   </div>
-  {video ? <PanelVideo /> : <AdminPanel />}
+  {video ? <PanelTela /> : <AdminPanel />}
 </div>

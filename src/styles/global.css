@@ -119,7 +119,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav__cta .btn--linha { color: var(--branco); border-color: rgba(255,255,255,.35); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid rgba(255,255,255,.3); color: var(--branco); border-radius: var(--r-ui); padding: .5rem .85rem; font: 600 .95rem var(--f-display); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1239px) {
   .menu-btn { display: inline-flex; }
   .brand__product { display: none; }
   .nav {
@@ -277,6 +277,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pvideo { display: block; width: 100%; height: auto; background: #0f3b3a; }
 .phone__screen--video { min-height: 0; aspect-ratio: 540 / 1168; background: #0f3b3a; }
 .phone__screen--video .pvideo { height: 100%; object-fit: cover; }
+.phone__screen--tela { min-height: 0; aspect-ratio: 540 / 1168; display: grid; align-items: center; background: #f6f7f7; }
+.phone__screen--tela img, .panel > img { width: 100%; height: auto; }
 .video-note { margin-top: 1.25rem; font-size: .88rem; color: var(--nevoa-escuro); }
 
 /* ---------- Vídeo do Personalizado ---------- */
@@ -358,9 +360,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .on-dark .cuidados__nota, .sec--noite .cuidados__nota { color: var(--ouro-claro); }
 .split--cuidados .cuidados { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.75rem; }
 .rel { align-items: center; }
-.rel__exemplo { margin: 1.75rem 0 1.25rem; padding: 1rem 1.2rem; background: #fff8e9; border-left: 4px solid var(--ouro); border-radius: 0 10px 10px 0; }
-.rel__exemplo blockquote { margin: 0; font: 600 1.08rem/1.45 var(--f-display); color: var(--tinta); }
-.rel__exemplo figcaption { margin-top: .5rem; font-size: .85rem; color: var(--nevoa); }
 @media (max-width: 960px) { .cuidados { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .cuidados, .split--cuidados .cuidados { grid-template-columns: 1fr; } }
 
@@ -626,3 +625,59 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mt-2 { margin-top: 2rem; }
 .center-cta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Do registro à decisão (Análises) ---------- */
+.degraus { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.degraus li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem 2rem 0 1.5rem; border-top: 3px solid var(--ouro); border-left: 3px solid var(--ouro); }
+.degraus li:nth-child(1) { margin-top: 7rem; border-left: 0; padding-left: 0; }
+.degraus li:nth-child(2) { margin-top: 3.5rem; }
+.degraus h3 { font-size: 1.45rem; margin-bottom: .6rem; }
+.degraus__ex { margin: 1.1rem 0; font: 600 1.05rem/1.4 var(--f-display); }
+.degraus__plano { margin-bottom: .35rem; font-size: .95rem; color: var(--nevoa); }
+.degraus__fecho { margin-top: 2.75rem; max-width: 44rem; font-size: 1.1rem; }
+.degraus__fecho .muted { display: block; margin-top: .35rem; font-size: .9rem; }
+.tela { margin: 0; }
+.tela img { width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 14px; }
+.tela figcaption { margin-top: .6rem; font-size: .88rem; color: var(--nevoa); }
+.perguntas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; }
+.perguntas .tela { margin-top: 1.25rem; }
+.perguntas .muted { margin-top: .5rem; }
+.split--topo { align-items: start; }
+.split--topo .checks { margin-top: .75rem; }
+.checks--espera li::before { content: ""; top: 1.35rem; width: .8rem; height: 0; border: 0; border-top: 2px solid var(--nevoa); background: none; transform: none; mask: none; -webkit-mask: none; }
+@media (max-width: 860px) {
+  .degraus { grid-template-columns: 1fr; gap: 2.25rem; }
+  .degraus li, .degraus li:nth-child(n) { margin-top: 0; padding: 0 0 0 1.25rem; border-top: 0; border-left: 3px solid var(--ouro); }
+  .perguntas { grid-template-columns: 1fr; gap: 3rem; }
+  .perguntas .tela { max-width: 30rem; }
+}
+@media (max-width: 700px) { .vplano--analises .vplano__tela { aspect-ratio: 9 / 16; } }
+
+/* ---------- Do tamanho do prédio ---------- */
+.portes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.portes > li { display: flex; flex-direction: column; align-items: flex-start; }
+.portes__predio { width: 100%; max-width: 15rem; height: auto; margin-bottom: 1.5rem; }
+.portes__torre { fill: var(--noite); }
+.portes__janela { fill: var(--ouro-claro); }
+.portes h3 { font-size: 1.35rem; }
+.portes__dor { margin: .6rem 0 1.1rem; color: var(--nevoa); }
+.portes__comeco { margin: 1.25rem 0 .75rem; }
+.showcase--claro { padding-top: 4rem; border-top: 1px solid var(--linha); margin-top: 3.5rem; }
+.devices--par figure { margin: 0; }
+.devices--par figcaption { margin-top: .9rem; text-align: center; font-size: .92rem; font-weight: 600; color: var(--nevoa); }
+.passos { margin: 1.5rem 0 0; padding-left: 1.3rem; display: grid; gap: 1rem; }
+.passos li { padding-left: .35rem; }
+.passos li::marker { font-weight: 700; color: var(--ouro-texto); }
+@media (max-width: 960px) {
+  .portes { grid-template-columns: 1fr; gap: 3rem; }
+  .portes > li:first-child { margin-top: -4rem; }
+  .showcase--claro .devices { order: 0; }
+}
+@media (max-width: 560px) {
+  .devices--par { gap: .75rem; }
+  .devices--par .phone { width: min(41vw, 13.5rem); padding: .35rem; border-radius: 20px; }
+  .devices--par .phone__screen { border-radius: 16px; }
+}
+
+/* Telas de 320 px: o logo cede espaço ao botão Menu. */
+@media (max-width: 340px) { .header .brand img, .brand img { max-width: 11.5rem; height: auto; } }
