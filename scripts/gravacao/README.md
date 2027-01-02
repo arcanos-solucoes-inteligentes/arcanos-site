@@ -6,13 +6,20 @@ em produção: lá aparecem nomes, unidades e fotos de moradores reais.
 
 | Cena | Conta | Tela | Tamanho |
 |---|---|---|---|
-| `sem-porteiro-registro-v1` e `sem-porteiro-retirada-v1` | colaborador e moradora do Residencial Vila das Flores (fictício) | trechos da gravação do vídeo 02 de pequenos condomínios | celular 390×844 |
+| `sem-porteiro-registro-v1` e `sem-porteiro-retirada-v2` | colaborador e moradora do Residencial Vila das Flores (fictício) | trechos da gravação do vídeo 02 de pequenos condomínios | celular 390×844 |
 | `assistente_morador` | morador A-101 | `/assistente`: pergunta do regimento + reserva pelo chat | celular 390×844 @2x |
-| `assistente_sindico` | síndica | `/assistente`: pendências + resumo do mês | 880×640 @2x |
+| `assistente_sindico` (no site: `assistente_sindico-v2`) | síndica | `/assistente`: pendências + resumo do mês | 880×740 @2x |
 
 As cenas antigas `portaria`, `morador`, `sindico` e `vagas` saíram do site em 02/01/2027: mostravam encomendas
 paradas há semanas, o nome antigo do assistente e um mapa pequeno. No lugar entraram telas paradas em
 `public/images/telas/`. O roteiro continua em `gravar.mjs`, caso alguém queira regravar.
+
+Antes de gravar, confira os números que aparecem ao fundo. Em 02/01/2027 dois vídeos foram refeitos por isso:
+- `sem-porteiro-retirada`: o fundo mostrava "0% dos moradores leram". Cadastre os 14 moradores, registre a leitura
+  dos comunicados do mês e dispense a lista "Primeiros Passos".
+- `assistente_sindico`: o DEMO recém-criado tem 17 ou mais encomendas atrasadas. Deixe umas 2 atrasadas e 4 chamados
+  em aberto, com poucas perguntas sugeridas, para a saudação caber na tela.
+- A API local precisa de `LabelReading__EncryptionKeyBase64`; sem ela a senha do armário não aparece.
 
 Ao trocar um vídeo, use um nome novo (`-v2`), porque o navegador guarda o arquivo antigo.
 
